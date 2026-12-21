@@ -236,7 +236,7 @@ textarea{font-size:16px;height:34dvh}body.m #bar .ts button{flex:0 0 auto;paddin
 <dialog id="d-md" class="wide"><div class="dh"><h2>Markdown</h2></div><div class="db">
   <div class="tabs" id="mds"><button data-v="out">Export</button><button data-v="in">Import</button></div>
   <div id="md-out" class="db" style="padding:0">
-    <div class="act" style="gap:4px 20px"><label class="ck"><input type="checkbox" id="mo-compact"><span id="mo-compactl"></span></label><label class="ck"><input type="checkbox" id="mo-vote">Include scores</label><label class="ck"><input type="checkbox" id="mo-bench"><span id="mo-benchl"></span></label><label class="ck"><input type="checkbox" id="mo-from">Include where characters are from</label></div>
+    <div class="act" style="gap:4px 20px"><label class="ck"><input type="checkbox" id="mo-compact"><span id="mo-compactl"></span></label><label class="ck"><input type="checkbox" id="mo-vote">Include scores</label><label class="ck"><input type="checkbox" id="mo-bench"><span id="mo-benchl"></span></label><label class="ck"><input type="checkbox" id="mo-from">Include where characters are from</label><label class="ck"><input type="checkbox" id="mo-credit">Credit this site</label></div>
     <textarea id="mo-text" readonly aria-label="Markdown export"></textarea><p id="mo-len"></p>
     <div class="act"><button class="main" id="mo-copy">Copy</button><button id="mo-save">Download .md</button></div>
   </div>
@@ -336,7 +336,7 @@ let mode=load('vntl.mode','tier');if(!Object.hasOwn(MODES,mode))mode='tier';
 const GRID=()=>mode!=='tier',MEME=()=>mode==='meme',KEY=()=>MODES[mode][0],PER=()=>list.size||list.cols;
 const open_=()=>{const l=load(KEY(),null);return valid(l)&&MODES[mode][2](l)?l:MODES[mode][1]()};
 let list=open_();
-const S=Object.assign({size:80,shape:'1.4',side:'',blur:'2',reveal:false,count:true,orig:false,next:true,proxy:'https://i0.wp.com/{url}',vndb:'',anilist:'',atype:'ANIME',vlabels:null,place:false,cols:12,stitle:true,scount:true,sempty:true,compact:false,gtable:false,mfrom:false,gtitle:false,mtitle:true,bysrc:false,spoil:false,mvote:false,mbench:false},load('vntl.settings',{}));
+const S=Object.assign({size:80,shape:'1.4',side:'',blur:'2',reveal:false,count:true,orig:false,next:true,proxy:'https://i0.wp.com/{url}',vndb:'',anilist:'',atype:'ANIME',vlabels:null,place:false,cols:12,stitle:true,scount:true,sempty:true,compact:false,gtable:false,mfrom:false,gtitle:false,mtitle:true,bysrc:false,mcredit:false,spoil:false,mvote:false,mbench:false},load('vntl.settings',{}));
 const saveS=()=>store('vntl.settings',S);
 
 const snap=()=>({...list,tiers:list.tiers.map(t=>({...t,ids:[...t.ids]})),bench:[...list.bench],items:{...list.items}});
@@ -794,7 +794,11 @@ $('a-custom').addEventListener('submit',async e=>{
 /* ---------- markdown ---------- */
 const esc=s=>s.replace(/([\\\[\]*_`<>])/g,'\\$1'),unesc=s=>s.replace(/\\([\\\[\]*_`<>()#.!-])/g,'$1');
 const UN='Unranked';
-function toMd(){
+/* the page's own address; a downloaded copy has only a local path, so it credits the repository */
+const siteUrl=()=>/^https?:$/.test(location.protocol)?(location.origin+location.pathname).replace(/index\.html$/,'').replace(/\(/g,'%28').replace(/\)/g,'%29'):'https://github.com/shunjitsukyousou/vn-tierlist';
+const CREDIT=/^\s*\*Made with \[[^\]]*\]\([^)]*\)\*\s*$/gm;
+const toMd=()=>listMd()+(S.mcredit?`\n*Made with [VN Tier List](${siteUrl()})*\n`:'');
+function listMd(){
   const L=[];if(list.title)L.push('# '+esc(list.title),'');
   const ent=i=>{const it=list.items[i];const u=it.url?.replace(/\(/g,'%28').replace(/\)/g,'%29').replace(/ /g,'%20');return(u?`[${esc(name(it))}](${u})`:esc(name(it)))+(S.mfrom&&it.from?` (${esc(S.compact&&!GRID()?it.from.replace(/, /g,' '):it.from)})`:'')+(S.mvote&&it.vote?` — ${it.vote/10}`:'')};
   if(GRID())return gridMd(L,ent);
@@ -870,7 +874,7 @@ function parseMd(src){
 }
 const known=id=>list.items[id]||(MEME()?Object.values(list.items).find(x=>bid(x.id)===id):undefined);
 async function importMd(replace){
-  const B=MEME()?parseMeme($('mi-text').value):null,G=B?{title:B.title,pos:B.boxes.map(b=>b[1]),pool:B.pool}:GRID()?parseGrid($('mi-text').value):null,{title,secs}=G?{title:G.title,secs:[]}:parseMd($('mi-text').value),all=G?[...G.pos.filter(Boolean),...G.pool]:secs.flatMap(s=>s.items),M=$('mi-msg');M.className='';
+  const src=$('mi-text').value.replace(CREDIT,''),B=MEME()?parseMeme(src):null,G=B?{title:B.title,pos:B.boxes.map(b=>b[1]),pool:B.pool}:GRID()?parseGrid(src):null,{title,secs}=G?{title:G.title,secs:[]}:parseMd(src),all=G?[...G.pos.filter(Boolean),...G.pool]:secs.flatMap(s=>s.items),M=$('mi-msg');M.className='';
   if(!all.length){M.className='err';M.textContent='No links or bullet items found in that text.';return}
   $('mi-rep').disabled=$('mi-mrg').disabled=true;M.textContent=`Looking up ${plural(all.length,'entry')}…`;
   const meta=new Map();let warn='';
@@ -916,7 +920,7 @@ function mdLabels(){const g=GRID();$('mo-compactl').textContent=g?'As a table':'
   $('mi-help').textContent=(MEME()?'Bold labels, table rows or headings become boxes.':g?'List numbers become square positions, and a table keeps its layout.':'Headings become tiers.')+' VNDB, AniList and MAL links become cards, characters included. Links to other sites and plain bullets become text cards.'}
 function drawMd(){mdLabels();const t=toMd();$('mo-text').value=t;$('mo-len').textContent=`${t.length.toLocaleString('en')} characters`+(t.length>2000?'. Over the 2,000 limit of a normal Discord message.':'.')}
 $('b-md').addEventListener('click',()=>{mdTab('out');drawMd();openD('d-md')});onTab($('mds'),mdTab);
-for(const[i,k]of[['mo-compact','compact'],['mo-vote','mvote'],['mo-bench','mbench'],['mo-from','mfrom']]){$(i).checked=S[k];$(i).addEventListener('change',e=>{S[k==='compact'&&GRID()?'gtable':k]=e.target.checked;saveS();drawMd()})}
+for(const[i,k]of[['mo-compact','compact'],['mo-vote','mvote'],['mo-bench','mbench'],['mo-from','mfrom'],['mo-credit','mcredit']]){$(i).checked=S[k];$(i).addEventListener('change',e=>{S[k==='compact'&&GRID()?'gtable':k]=e.target.checked;saveS();drawMd()})}
 async function copyMd(host){
   const t=toMd();let ok=true;
   try{await navigator.clipboard.writeText(t)}catch{const a=h('textarea',{value:t,readOnly:true,style:'position:fixed;top:0;height:40px;opacity:0'});host.append(a);a.select();ok=document.execCommand('copy');a.remove()}
