@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VN tier list and 3x3 maker</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--row:#1a1a17;--panel:#181818;--line:#333;--ink:#f4f4f4;--dim:#a3a3a3;--size:80px;--ratio:1.4;--lab:100px;--cw:var(--size)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,"Noto Sans JP",sans-serif;padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#1f1f1f;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+button:hover,.btn:hover{background:#2c2c2c}
+button:disabled{opacity:.35;cursor:default}
+button.main{background:#f4f4f4;color:#0d0d0d;border-color:#f4f4f4}button.main:hover{background:#d6d6d6}
+button.ico{width:40px;padding:0;flex:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+input:not([type=checkbox],[type=range],[type=color],[type=file]),select,textarea{background:#0d0d0d;border:1px solid var(--line);border-radius:4px;min-height:40px;padding:8px 10px;width:100%}
+input[type=checkbox]{width:18px;height:18px;accent-color:#fff;flex:none;margin:0}
+input[type=range]{accent-color:#fff;width:100%}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.wrap{max-width:1320px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0}
+#title{flex:1 1 260px;font-size:26px;font-weight:700;background:none!important;border-color:transparent!important;padding:4px 6px!important;margin-left:-6px}
+#title:hover,#title:focus{border-color:var(--line)!important}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+
+.tier-list{background:#000;border:2px solid #000}
+.tier{display:flex;background:var(--row);min-height:calc(var(--cw)*var(--ratio))}
+.tier+.tier{margin-top:2px}
+.label{width:var(--lab);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center;color:#111}
+.label .name{min-width:24px;max-width:100%;overflow-wrap:anywhere;cursor:text;border-radius:2px;line-height:1.2}
+.label .name:focus{outline:2px solid currentColor}
+.label .n{font-size:13px;opacity:.65;margin-top:3px}
+.drop{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start}
+.over{box-shadow:inset 0 0 0 2px #888}
+.side{flex:none;display:flex;align-items:center;background:#000;padding:0 2px}
+.side button{width:32px;min-height:36px;padding:0;border:0;background:none;color:#ccc}.side button:hover{color:#fff;background:#222}
+.side div{display:flex;flex-direction:column}
+.under{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0 22px;color:var(--dim);font-size:14px}
+kbd{font:inherit;font-size:13px;border:1px solid #444;border-radius:3px;padding:0 5px;color:var(--ink)}
+
+.card{position:relative;width:var(--cw);height:calc(var(--cw)*var(--ratio));flex:none;background:#2a2a2a;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.card img{width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) var(--y,50%);transform:scale(var(--z,1));transform-origin:var(--x,50%) var(--y,50%);display:block;pointer-events:none}
+.card.blur img,.hit.blur img{filter:blur(9px);transform:scale(calc(var(--z,1)*1.15))}
+.reveal .card.blur:hover img{filter:none;transform:scale(var(--z,1))}
+.card .t{position:absolute;inset:auto 0 0;background:#000c;font-size:11px;line-height:1.2;padding:3px 4px;max-height:3.9em;overflow:hidden;opacity:0;pointer-events:none;overflow-wrap:anywhere}
+.card.noimg .t{inset:0;opacity:1;background:none;max-height:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px}
+.card .c{position:absolute;top:2px;width:26px;height:26px;min-height:0;padding:0;border:0;border-radius:3px;background:#000c;color:#fff;display:grid;place-items:center;opacity:0}
+.card .c svg{width:14px;height:14px}.card .c:hover{background:#fff;color:#000}
+.card .l{left:2px}.card .x{right:2px}
+@media(hover:hover){.card:hover .t,.card:hover .c{opacity:1}.card .c{pointer-events:none}.card:hover .c{pointer-events:auto}}
+@media(hover:none){.card .c{display:none}}
+.card .c:focus-visible{opacity:1}
+.card.sel::after{content:"";position:absolute;inset:0;border:3px solid #fff;box-shadow:inset 0 0 0 2px #000;pointer-events:none}
+.card:focus-visible{outline-offset:-2px;z-index:1}
+.dragging{opacity:.3}
+.ghost{position:fixed!important;left:0;top:0;z-index:99;pointer-events:none;opacity:.92;box-shadow:0 8px 24px #000;overflow:visible!important}
+.ghost b{position:absolute;right:-8px;top:-8px;background:#fff;color:#000;border-radius:12px;padding:1px 8px;font-size:13px}
+.drag-on,.drag-on *{cursor:grabbing!important}
+
+#modes{flex:none;width:auto}#modes button{padding:0 14px}
+.gridwrap{container-type:inline-size;width:100%;max-width:max(320px,min(720px,100dvh - 170px));margin:0 auto 22px}
+.gopts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}.gopts select{width:auto}
+.board{background:var(--gb);color:var(--gi);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1cqw;padding:.6cqw;border:1px solid var(--line)}
+.cell{position:relative;aspect-ratio:1/var(--gr);background:#fff;overflow:hidden}
+.cell.over::after{content:"";position:absolute;inset:0;border:4px solid #888;pointer-events:none}
+.cell>.card{width:100%!important;height:100%!important;aspect-ratio:auto!important;background:#fff;color:#111}
+.cell>.card .t{font-size:13px;color:#fff}.cell>.card.noimg .t{font-size:clamp(11px,2vw,16px);color:#111}
+.cell>.plus{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:#fff;color:#8a8a8a;padding:0}.cell>.plus:hover{background:#ececec;color:#111}.bare .plus{background:#f3f3f3}.cell>.plus svg{width:26px;height:26px}
+.cap{font-size:13px;line-height:1.25;text-align:center;padding:4px 2px 2px;min-height:1.75em;overflow-wrap:anywhere}
+@media(min-width:1000px){.gridmode{display:grid;grid-template-columns:minmax(0,auto) minmax(320px,1fr);gap:24px;align-items:start}.gridmode #left{width:max(320px,min(720px,100dvh - 170px));max-width:58vw}.gridmode #bench{max-height:calc(100dvh - 210px);overflow:auto}}
+.board.meme{background:#f0f1f3;color:#000;gap:6px;padding:10px}.meme .box{display:flex;flex-direction:column;padding:6px 6px 0}.meme.lines .box{border:2px solid #000}
+.meme .cell{background:none}.meme .cell>.card{background:none}.meme .plus{background:#0000000d!important}.meme .plus:hover{background:#0002!important}
+.card.fit img{object-fit:contain;object-position:50% 50%}
+.meme .lb{border:0;background:none;color:#000;font-weight:700;font-size:clamp(12px,1.6cqw,17px);line-height:1.15;white-space:normal;min-height:3em;padding:4px 0;overflow-wrap:anywhere;width:100%}.meme .lb:hover{background:#0001}.meme .lb:focus-visible{outline-color:#000}
+.meme .cap{padding:0 0 6px}
+.mememode .gridwrap{max-width:1100px}.mememode #bench{max-height:none}
+.m #t-mv{display:flex}
+#crop{position:relative;width:min(340px,100%);margin:auto;overflow:hidden;background:#fff;cursor:move;touch-action:none;user-select:none}
+#crop img{width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform:scale(var(--z));transform-origin:var(--x) var(--y);display:block;pointer-events:none}
+#adds{flex-wrap:wrap}#adds button{flex:1 1 30%}
+.bh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.bh h2{font-size:18px;margin:0 8px 0 0}.bh h2 span{color:var(--dim);font-weight:400}
+.bh .q{flex:1 1 180px;max-width:360px}.bh select{width:auto}
+#bench{background:var(--row);min-height:140px;border:2px solid #000}
+.empty{margin:auto;padding:28px 16px;text-align:center;max-width:460px}
+.empty p{margin:0 0 12px;color:var(--dim)}
+.empty form,.rowf{display:flex;gap:8px}
+@media(min-width:1000px){.sideways{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}.sideways .benchwrap{position:sticky;top:12px}.sideways #bench{max-height:calc(100vh - 220px);overflow:auto}}
+
+#bar{position:fixed;inset:auto 0 0;z-index:20;background:#000;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+#bar .in{max-width:1288px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bar .nm{flex:1 1 200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar .ts{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+#bar .ts button{min-width:42px;max-width:120px;padding:0 10px;border:0;color:#111;flex:none;overflow:hidden}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;background:#f4f4f4;color:#111;border-radius:4px;padding:8px 14px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)}
+#toast button{min-height:32px;background:none;border:0;color:#111;text-decoration:underline;padding:0 4px}
+
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog::backdrop{background:#000b}
+dialog.wide{width:min(1000px,calc(100vw - 20px))}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
+.dh h2{margin:0;font-size:19px}
+.db{padding:16px 20px 20px;display:grid;gap:14px}
+.db p{margin:0;color:var(--dim);font-size:14px}.db a{color:var(--ink)}
+.f{display:grid;gap:5px}.f>span{font-size:14px;color:var(--dim)}
+.ck{display:flex;gap:10px;align-items:center;min-height:32px;cursor:pointer}.ck small{color:var(--dim);font-size:14px}
+.tabs{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tabs button{flex:1;border:0;border-radius:0;background:none;padding:0 8px}.tabs button[aria-pressed=true]{background:#f4f4f4;color:#111}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2px 14px}
+.err{color:#ff9d9d!important}
+#hits{display:grid;gap:4px;max-height:46vh;overflow:auto}
+.hit{display:flex;gap:12px;justify-content:flex-start;text-align:left;padding:6px;white-space:normal;min-height:76px}
+.hit i{width:46px;height:64px;overflow:hidden;background:#2a2a2a;flex:none}.hit img{width:100%;height:100%;object-fit:cover}
+.hit span{flex:1}.hit small{display:block;color:var(--dim)}
+textarea{height:260px;resize:vertical;font:14px/1.5 ui-monospace,Consolas,monospace}
+#shot{max-width:100%;max-height:56vh;display:block;margin:auto;border:1px solid var(--line)}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{width:36px;min-height:36px;padding:0;border:2px solid transparent}.sw button[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 2px #111}
+.sw input{width:52px;height:36px;padding:0;border:1px solid var(--line);background:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.mins label{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:4px;overflow:hidden}.mins b{flex:1;display:flex;align-items:center;justify-content:center;padding:4px 8px;font-weight:400;overflow-wrap:anywhere}.mins input{width:72px!important;flex:none;border:0!important;border-radius:0!important;min-height:44px}.mins input:focus-visible{outline-offset:-2px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px;margin:0}.keys dd{margin:0;color:var(--dim)}
+#t-mv{display:none}
+@media(max-width:700px){
+:root{--lab:54px;--cw:calc(var(--size)*.7)}
+body{padding-bottom:150px}
+.wrap{padding:0}
+header{padding:8px;gap:8px}
+#modes{flex:1 0 100%}#modes button{min-height:40px}.gridwrap{max-width:none;margin-bottom:18px}#adds button{flex:1 1 45%}.gopts{padding:0 8px;gap:6px;flex-wrap:nowrap}.gopts select{flex:1 1 60px;padding:8px 4px;font-size:14px}.gopts .ck{gap:6px;font-size:14px}.board.meme{--n:3!important;gap:4px;padding:4px}.meme .box{padding:3px 3px 0}.meme .lb{font-size:13px}body.g:not(.m) #bar .ts button{min-width:30px;flex-basis:30px;padding:0}.board{border-left:0;border-right:0}#title{flex:1 0 calc(100% - 157px);font-size:18px;margin:0;text-overflow:ellipsis}#b-help{display:none}
+.tools{display:contents}.tools .btnl{order:2;flex:1 1 auto;padding:0 6px;font-size:14px;min-height:44px}.tools .btnl svg{display:none}.tools .ico{width:44px;min-height:44px}
+.tier-list,#bench{border-left:0;border-right:0}
+.label{padding:4px 3px;font-size:15px}
+.drop{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr))}
+.drop>.card{width:auto;height:auto;aspect-ratio:1/var(--ratio)}
+.drop>.empty{grid-column:1/-1;width:100%}
+.side{padding:0;align-items:stretch}.side>button{width:36px;min-height:44px}.side div{display:none}#t-mv{display:flex}
+.under{margin:8px 8px 18px}
+.bh{padding:0 8px;gap:8px}.bh h2{font-size:16px;margin:0;flex:1 0 100%}.bh .q{order:3;flex:1 0 100%;max-width:none}.bh select,.bh button{flex:1 1 0;min-height:44px;padding:0 8px}
+#bar{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}#bar .nm{flex:1 1 60px}#bar .in>button,#bar .btn{min-height:44px;padding:0 10px;font-size:14px}#bar .in>.ico{width:44px}
+#bar .ts{order:3;flex:1 0 100%}#bar .ts button{flex:1 0 44px;min-height:48px;max-width:none;padding:0 6px}
+#toast{bottom:130px;width:max-content}
+dialog,dialog.wide{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0;border-width:1px 0 0}
+.dh{padding:8px 8px 8px 16px}.dh .ico{width:44px;min-height:44px}
+.db{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.db .act>button{flex:1 1 42%;min-height:44px;white-space:normal;line-height:1.2;padding:6px 10px}.ck{min-height:40px}.tabs button{font-size:14px;min-height:44px}
+.two{grid-template-columns:1fr}.lists{grid-template-columns:1fr 1fr}
+textarea{font-size:16px;height:34dvh}body.m #bar .ts button{flex:0 0 auto;padding:0 10px}#hits{max-height:50dvh}#shot{max-height:44dvh}
+.sw button{width:42px;min-height:42px}.sw input{height:42px}
+}
+@media(max-width:360px){#bar .in>button,#bar .btn{padding:0 7px;font-size:13px}#bar .in>.ico{width:40px}#bar .in{gap:6px}#bar .nm{flex-basis:40px}.gopts select{font-size:12px;padding:8px 2px}.gopts .ck{font-size:13px}header{gap:6px}.tools .btnl{font-size:13px;padding:0;flex:1 1 20%}.tabs button{font-size:13px;padding:0 4px}}
+@media(hover:none){.hint.kb{display:none}}@media(hover:hover){.hint.tp{display:none}}
+</style>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4L3 9l5 5M3 9h11a6 6 0 010 12h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 4l5 5-5 5M21 9H10a6 6 0 000 12h3"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M8 9a4 4 0 118 0c0 3-4 3-4 6M12 19v.5"/></symbol>
+</svg>
+
+<div class="wrap">
+<header>
+  <div class="tabs" id="modes" role="group" aria-label="Mode"><button data-v="tier">Tier list</button><button data-v="grid">3×3</button><button data-v="meme">Meme</button></div>
+  <input id="title" aria-label="Tier list title" placeholder="Untitled tier list" maxlength="120">
+  <div class="tools">
+    <button class="btnl" id="b-import">Import list</button>
+    <button class="btnl" id="b-add"><svg class="i"><use href="#i-plus"/></svg>Add</button>
+    <button class="btnl" id="b-md">Markdown</button>
+    <button class="btnl main" id="b-img">Screenshot</button>
+    <button class="ico" id="b-undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="ico" id="b-redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg class="i"><use href="#i-redo"/></svg></button>
+    <button class="ico" id="b-set" aria-label="Settings" title="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+    <button class="ico" id="b-help" aria-label="Controls" title="Controls (?)"><svg class="i"><use href="#i-help"/></svg></button>
+  </div>
+</header>
+<main id="main">
+  <div id="left">
+    <section class="tier-list" aria-label="Tier list" id="tiers"></section>
+    <section class="gridwrap" id="gridw" aria-label="Grid" hidden>
+      <div class="gopts" id="mopts" hidden><select id="m-cols" aria-label="Boxes per row"><option value="3">3 per row</option><option value="4">4 per row</option><option value="5">5 per row</option><option value="6">6 per row</option><option value="7">7 per row</option><option value="8">8 per row</option></select>
+      <select id="m-lines" aria-label="Grid lines"><option value="1">With grid</option><option value="">No grid</option></select>
+      <select id="m-fit" aria-label="Cover fit"><option value="">Whole</option><option value="1">Fill</option></select>
+      <label class="ck"><input type="checkbox" id="m-names">Titles</label></div>
+      <div class="gopts" id="gopts"><select id="g-size" aria-label="Grid size"><option value="2">2×2</option><option value="3">3×3</option><option value="4">4×4</option><option value="5">5×5</option></select>
+      <select id="g-shape" aria-label="Square shape"><option value="1">Square</option><option value="1.4">Portrait</option></select>
+      <select id="g-bg" aria-label="Grid lines"><option value="#000000">With grid</option><option value="#ffffff">No grid</option></select>
+      <label class="ck"><input type="checkbox" id="g-names">Names</label></div>
+      <div class="board" id="board"></div>
+      <div class="under" id="munder" hidden><button id="m-add"><svg class="i"><use href="#i-plus"/></svg>Add box</button><button id="m-reset">Restore default boxes</button></div>
+    </section>
+    <div class="under" id="under"><button id="b-tier"><svg class="i"><use href="#i-plus"/></svg>Add tier</button><span class="hint kb">Hover or select a card, then press its tier letter</span><span class="hint tp">Tap a card to rank it, hold to drag</span></div>
+  </div>
+  <section class="benchwrap" id="benchw">
+    <div class="bh">
+      <h2><b id="bname" style="font:inherit;color:inherit"></b> <span id="bcount"></span></h2>
+      <input class="q" id="q" type="search" placeholder="Filter by title" aria-label="Filter by title">
+      <select id="sort" aria-label="Sort"><option value="">Sort by…</option><option value="vote">Your score</option><option value="title">Title</option><option value="date">Release date</option><option value="rand">Shuffle</option></select>
+      <button id="b-score">Place by score</button>
+    </div>
+    <div class="drop" id="bench" data-id="bench"></div>
+  </section>
+</main>
+</div>
+
+<div id="bar" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="d-import"><div class="dh"><h2>Import list</h2></div><div class="db">
+  <div class="tabs" id="srcs"><button data-v="vndb">VNDB</button><button data-v="anilist">AniList</button><button data-v="mal">MyAnimeList</button></div>
+  <form id="im-user" class="f"><span id="im-lab"></span><div class="rowf"><input id="im-name" autocomplete="off" autocapitalize="none" spellcheck="false"><select id="im-type" style="width:auto" aria-label="Media type"><option value="ANIME">Anime</option><option value="MANGA">Manga</option></select><button>Load lists</button></div></form>
+  <div id="im-mal" class="f"><p>MyAnimeList doesn't let web pages read lists by username. Download your list from <a href="https://myanimelist.net/panel.php?go=export" target="_blank" rel="noopener">MAL's export page</a>, then open the file here. Covers come from AniList.</p><input type="file" id="im-file" accept=".xml,.gz" aria-label="MyAnimeList export file"></div>
+  <div class="lists" id="im-lists"></div>
+  <label class="ck" id="im-placew"><input type="checkbox" id="im-place"><span>Place rated entries into tiers by score<br><small id="im-map"></small></span></label>
+  <p id="im-msg" role="status"></p>
+  <div class="act"><button class="main" id="im-go">Import</button></div>
+</div></dialog>
+
+<dialog id="d-add"><div class="dh"><h2>Add entry</h2></div><div class="db">
+  <div class="tabs" id="adds"><button data-v="vndb">Visual novels</button><button data-v="vnch">VN characters</button><button data-v="ANIME">Anime</button><button data-v="MANGA">Manga</button><button data-v="alch">Anime characters</button><button data-v="custom">Custom</button></div>
+  <p id="a-to" hidden></p>
+  <div id="a-search" class="db" style="padding:0"><input id="a-q" type="search" aria-label="Search"><div id="a-srcw"><label class="ck"><input type="checkbox" id="a-src">Search by source title and add all its characters</label><label class="ck" id="a-spw"><input type="checkbox" id="a-sp">Include spoiler characters</label></div><p id="a-msg" role="status"></p><div id="hits"></div></div>
+  <form id="a-custom" class="db" style="padding:0"><label class="f"><span>Title</span><input id="c-title" required maxlength="200"></label><label class="f"><span>Link (optional)</span><input id="c-url" type="url" placeholder="https://"></label><label class="f"><span>Cover image (optional)</span><input id="c-file" type="file" accept="image/*"></label><div class="act"><button class="main">Add</button></div></form>
+</div></dialog>
+
+<dialog id="d-md" class="wide"><div class="dh"><h2>Markdown</h2></div><div class="db">
+  <div class="tabs" id="mds"><button data-v="out">Export</button><button data-v="in">Import</button></div>
+  <div id="md-out" class="db" style="padding:0">
+    <div class="act" style="gap:4px 20px"><label class="ck"><input type="checkbox" id="mo-compact"><span id="mo-compactl"></span></label><label class="ck"><input type="checkbox" id="mo-vote">Include scores</label><label class="ck"><input type="checkbox" id="mo-bench"><span id="mo-benchl"></span></label><label class="ck"><input type="checkbox" id="mo-from">Include where characters are from</label></div>
+    <textarea id="mo-text" readonly aria-label="Markdown export"></textarea><p id="mo-len"></p>
+    <div class="act"><button class="main" id="mo-copy">Copy</button><button id="mo-save">Download .md</button></div>
+  </div>
+  <div id="md-in" class="db" style="padding:0">
+    <p id="mi-help"></p>
+    <textarea id="mi-text" aria-label="Markdown to import" placeholder="## S&#10;- [Ever17](https://vndb.org/v17)"></textarea>
+    <input type="file" id="mi-file" accept=".md,.markdown,.txt" aria-label="Open a Markdown file">
+    <p id="mi-msg" role="status"></p>
+    <div class="act"><button class="main" id="mi-rep"></button><button id="mi-mrg"></button></div>
+  </div>
+</div></dialog>
+
+<dialog id="d-img" class="wide"><div class="dh"><h2>Screenshot</h2></div><div class="db">
+  <img id="shot" alt="Tier list screenshot preview" hidden><p id="s-msg" role="status"></p>
+  <div class="act"><button class="main" id="s-save">Download PNG</button><button id="s-copy">Copy image</button><button id="s-md">Copy Markdown</button><button id="s-share">Share</button></div>
+  <label class="f" id="s-colw"><span>Covers per row: <b id="s-colv"></b></span><input type="range" id="s-cols" min="6" max="24"></label>
+  <div class="act" style="gap:4px 20px"><label class="ck"><input type="checkbox" id="s-title">Title</label><label class="ck" id="s-countw"><input type="checkbox" id="s-count">Counters</label><label class="ck" id="s-emptyw"><input type="checkbox" id="s-empty">Empty tiers</label></div>
+  <p>The image has a fixed layout, so it looks the same from a phone or a desktop.</p>
+</div></dialog>
+
+<dialog id="d-crop"><div class="dh"><h2>Adjust crop</h2></div><div class="db">
+  <div id="crop" tabindex="0" role="img" aria-label="Crop preview. Arrow keys move the image."><img alt="" draggable="false" referrerpolicy="no-referrer"></div>
+  <label class="f"><span>Zoom</span><input type="range" id="c-zoom" min="1" max="4" step="0.02"></label>
+  <p>Drag the picture to choose what shows.</p>
+  <div class="act"><button class="main" id="c-ok">Save crop</button><button id="c-reset">Reset</button></div>
+</div></dialog>
+
+<dialog id="d-score"><div class="dh"><h2>Place by score</h2></div><div class="db">
+  <p id="sc-msg"></p>
+  <div class="mins" id="sc-mins"></div>
+  <p>Each entry goes to the tier with the highest minimum it reaches. Entries without a score stay where they are.</p>
+  <div class="act"><button class="main" id="sc-un"></button><button id="sc-all"></button></div>
+</div></dialog>
+
+<dialog id="d-tier"><div class="dh"><h2 id="t-h"></h2></div><div class="db">
+  <div class="two"><label class="f"><span>Label</span><input id="t-name" maxlength="80"></label><label class="f" id="t-keyw"><span>Shortcut key (blank for automatic)</span><input id="t-key" maxlength="1"></label></div>
+  <div class="f" id="t-colw"><span>Color</span><div class="sw" id="t-sw"></div></div>
+  <div class="act" id="t-mv"><button id="t-up">Move tier up</button><button id="t-down">Move tier down</button></div>
+  <div class="act"><button id="t-above">Add tier above</button><button id="t-below">Add tier below</button><button id="t-clear">Move cards to unranked</button><button id="t-del">Delete tier</button></div>
+</div></dialog>
+
+<dialog id="d-set"><div class="dh"><h2>Settings</h2></div><div class="db">
+  <label class="f"><span>Card size: <b id="v-size"></b></span><input type="range" id="o-size" min="56" max="150" step="2"></label>
+  <div class="two"><label class="f"><span>Cover shape</span><select id="o-shape"><option value="1.4">Portrait</option><option value="1">Square, like TierMaker</option></select></label>
+  <label class="f"><span>Unranked position</span><select id="o-side"><option value="">Below tiers</option><option value="1">Beside tiers (wide screens)</option></select></label></div>
+  <label class="f"><span>Blur sensitive covers</span><select id="o-blur"><option value="2">Suggestive and explicit</option><option value="1">Explicit only</option><option value="0">Never</option></select></label>
+  <label class="ck"><input type="checkbox" id="o-reveal">Unblur while hovering</label>
+  <label class="ck"><input type="checkbox" id="o-count">Show a counter on each tier</label>
+  <label class="ck"><input type="checkbox" id="o-orig">Use original-language titles</label>
+  <label class="ck"><input type="checkbox" id="o-next">Select the next unranked card after placing one</label>
+  <label class="f"><span>Screenshot image proxy</span><input id="o-proxy" spellcheck="false"></label>
+  <p>VNDB doesn't let web pages copy its cover images, so screenshots fetch them through this proxy. {url} is the cover address without https://, {enc} is the full address encoded.</p>
+  <div class="act"><button id="o-clear">Clear all entries</button></div>
+</div></dialog>
+
+<dialog id="d-help"><div class="dh"><h2>Controls</h2></div><div class="db"><dl class="keys">
+<dt><kbd>S</kbd> <kbd>A</kbd> <kbd>B</kbd>…</dt><dd>Send the selected or hovered card to that tier</dd>
+<dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Same, by tier position from the top</dd>
+<dt>3×3</dt><dd>Number keys pick the square. Dropping on a filled square swaps the two</dd>
+<dt>Meme</dt><dd>Placing from the library makes a copy, so one title can fill several boxes. Click a label to edit it</dd>
+<dt><kbd>Backspace</kbd></dt><dd>Send back to unranked</dd>
+<dt><kbd>Delete</kbd></dt><dd>Remove: tier to unranked, unranked to gone</dd>
+<dt>Arrows</dt><dd>Move the selection</dd>
+<dt><kbd>Shift</kbd> + arrows</dt><dd>Move the card itself</dd>
+<dt><kbd>Ctrl</kbd> / <kbd>Shift</kbd> + click</dt><dd>Select several cards, then move or drag them together</dd>
+<dt><kbd>O</kbd> then <kbd>Enter</kbd></dt><dd>Focus the entry's link, then open it</dd>
+<dt><kbd>/</kbd></dt><dd>Filter unranked</dd>
+<dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd>
+<dt>Touch</dt><dd>Tap to select and pick a tier below, or hold to drag</dd>
+</dl></div></dialog>
+
+<script>
+{
+'use strict';
+const $=id=>document.getElementById(id);
+const h=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k in e&&k!=='style')e[k]=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.filter(k=>k!=null));return e};
+const icon=n=>{const t=document.createElement('template');t.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;return t.content.firstChild};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const uid=()=>'t'+Math.random().toString(36).slice(2,9);
+const plural=(n,w)=>`${n} ${n===1?w:w.endsWith('y')?w.slice(0,-1)+'ies':w+'s'}`;
+
+/* ---------- state ---------- */
+const COLORS=['#ff7f7f','#ffbf7f','#ffdf7f','#ffff7f','#bfff7f','#7fff7f','#7fffff','#7fbfff','#7f7fff','#ff7fff','#bf7fbf','#cfcfcf','#858585','#3b3b3b'];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let saveFailed=false;
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));saveFailed=false}catch{if(!saveFailed)toast("This browser couldn't save your changes. Export to Markdown to keep them.");saveFailed=true}};
+const blank=()=>({title:'Visual novel tier list',tiers:['S','A','B','C','D'].map((name,i)=>({id:uid(),name,color:COLORS[i],key:'',ids:[]})),bench:[],items:{}});
+const valid=l=>l&&Array.isArray(l.tiers)&&Array.isArray(l.bench)&&l.items;
+const cellsOf=n=>Array.from({length:n*n},(_,i)=>({id:uid(),name:String(i+1),color:'#cfcfcf',key:'',ids:[]}));
+const blankGrid=()=>({title:'My 3×3',size:3,shape:'1',bg:'#000000',names:false,tiers:cellsOf(3),bench:[],items:{}});
+const BOXES=['First VN','Favorite Story','Favorite Lore/Setting','Favorite Route/Chapter','Favorite Cast','Big Personal Impact','Best Action','Best Fantasy','Best Horror','Best Mystery','Best Romance','Best Slice of Life','Guiltiest Pleasure','Most Emotional','Favorite Ending','Favorite Art','Favorite OST','Favorite Protagonist','I’ll read it someday…','Underrated','Overrated','Not usually my thing, but…','Most Anticipated Title','Ultimate Kamige'];
+const boxOf=name=>({id:uid(),name,color:'#e4e4e4',key:'',ids:[]});
+const blankMeme=()=>({title:'Favorite VN meme',cols:6,lines:true,fill:false,names:false,shape:'1.4',tiers:BOXES.map(boxOf),bench:[],items:{}});
+const MODES={tier:['vntl.list',blank,()=>true],grid:['vntl.grid',blankGrid,l=>l.size&&l.tiers.length===l.size**2],meme:['vntl.meme',blankMeme,l=>l.cols&&l.tiers.length]};
+let mode=load('vntl.mode','tier');if(!Object.hasOwn(MODES,mode))mode='tier';
+/* GRID: any mode made of one-card squares. MEME: labelled squares filled with copies from a library */
+const GRID=()=>mode!=='tier',MEME=()=>mode==='meme',KEY=()=>MODES[mode][0],PER=()=>list.size||list.cols;
+const open_=()=>{const l=load(KEY(),null);return valid(l)&&MODES[mode][2](l)?l:MODES[mode][1]()};
+let list=open_();
+const S=Object.assign({size:80,shape:'1.4',side:'',blur:'2',reveal:false,count:true,orig:false,next:true,proxy:'https://i0.wp.com/{url}',vndb:'',anilist:'',atype:'ANIME',vlabels:null,place:false,cols:12,stitle:true,scount:true,sempty:true,compact:false,gtable:false,mfrom:false,gtitle:false,mtitle:true,bysrc:false,spoil:false,mvote:false,mbench:false},load('vntl.settings',{}));
+const saveS=()=>store('vntl.settings',S);
+
+const snap=()=>({...list,tiers:list.tiers.map(t=>({...t,ids:[...t.ids]})),bench:[...list.bench],items:{...list.items}});
+let undoS=[],redoS=[];
+function commit(fn){undoS.push(snap());if(undoS.length>80)undoS.shift();redoS=[];fn(list);prune();store(KEY(),list);render()}
+function prune(){const live=new Set([...list.bench,...list.tiers.flatMap(t=>t.ids)]);for(const k of Object.keys(list.items))if(!live.has(k))delete list.items[k];for(const s of sel)if(!live.has(s))sel.delete(s)}
+function travel(from,to){if(!from.length)return;to.push(snap());list=from.pop();prune();store(KEY(),list);render()}
+const parked={};
+function setMode(m){
+  if(m===mode)return;parked[mode]={list,undoS,redoS};mode=m;store('vntl.mode',m);
+  const d=parked[m];({list,undoS,redoS}=d||{list:open_(),undoS:[],redoS:[]});
+  sel.clear();anchor=hover=null;cards.clear();$('q').value=query='';$('toast').hidden=true;render();
+}
+const undo=()=>travel(undoS,redoS),redo=()=>travel(redoS,undoS);
+
+const box=id=>id==='bench'?list.bench:list.tiers.find(t=>t.id===id)?.ids;
+const where=id=>list.bench.includes(id)?'bench':list.tiers.find(t=>t.ids.includes(id))?.id;
+const detach=(l,ids)=>{const s=new Set(ids);l.bench=l.bench.filter(i=>!s.has(i));for(const t of l.tiers)t.ids=t.ids.filter(i=>!s.has(i))};
+/* a placed meme card is a numbered copy (v17~2) of the library entry (v17) */
+const bid=id=>id.split('~')[0];
+const inst=(l,it)=>{const b=bid(it.id);let n=1;while(l.items[`${b}~${n}`])n++;const id=`${b}~${n}`;l.items[id]={...it,id};return id};
+/* take cards off: a copy goes back to the library only if the library has lost the original */
+function release(l,ids,before){
+  if(!MEME()){detach(l,ids);const i=before?l.bench.indexOf(before):-1;l.bench.splice(i<0?l.bench.length:i,0,...ids);return}
+  const own=ids.filter(i=>l.bench.includes(i));detach(l,ids);const put=[];
+  for(const i of ids){const b=bid(i);if(own.includes(i))put.push(i);else if(!l.bench.includes(b)&&!put.includes(b)&&!own.includes(b)){l.items[b]={...l.items[i],id:b};put.push(b)}}
+  const i=before?l.bench.indexOf(before):-1;l.bench.splice(i<0?l.bench.length:i,0,...put);
+}
+/* grid squares hold one card: dropping on a filled one swaps, extra cards go to the next empty squares */
+function gridMove(ids,to){commit(l=>{
+  const T=l.tiers,dst=T.find(t=>t.id===to),[id,...rest]=ids,src=T.find(t=>t.ids[0]===id),bi=l.bench.indexOf(id),occ=dst.ids[0];
+  if(occ===id)return;if(MEME()){ids=ids.map(i=>l.bench.includes(i)?inst(l,l.items[i]):i);rest.splice(0,rest.length,...ids.slice(1))}detach(l,ids);const out=occ&&!ids.includes(occ)?occ:null;
+  dst.ids=[ids[0]];if(out){if(src)src.ids=[out];else if(MEME())release(l,[out]);else l.bench.splice(bi<0?0:Math.min(bi,l.bench.length),0,out)}
+  const k=T.indexOf(dst),free=[...T.slice(k),...T.slice(0,k)].filter(t=>!t.ids.length);
+  for(const i of rest){const t=free.shift();t?t.ids=[i]:l.bench.push(i)}})}
+function move(ids,to,before){if(!ids.length)return;if(GRID()&&to!=='bench'){gridMove(ids,to);return}if(to==='bench'){commit(l=>release(l,ids,before));return}commit(l=>{detach(l,ids);const b=box(to);const i=before?b.indexOf(before):-1;b.splice(i<0?b.length:i,0,...ids)})}
+const name=it=>S.orig&&it.alt||it.title;
+const ordered=ids=>[...list.tiers.flatMap(t=>t.ids),...list.bench].filter(i=>ids.has(i));
+const LV=it=>{const x=Math.max(it.sexual||0,it.violence||0);return x>1.3?2:x>.4?1:0};
+const blurred=it=>S.blur==='2'?LV(it)>0:S.blur==='1'?LV(it)>1:false;
+const dark=c=>{const n=parseInt(c.slice(1),16);return(n>>16)*.299+(n>>8&255)*.587+(n&255)*.114<110};
+const inkOn=c=>dark(c)?'#fff':'#111';
+
+function keymap(){const m={};if(GRID()){list.tiers.slice(0,9).forEach((t,i)=>m[i+1]=t.id);return m}for(const t of list.tiers)if(t.key)m[t.key.toLowerCase()]??=t.id;for(const t of list.tiers){if(t.key)continue;const c=[...t.name.trim().toLowerCase()][0];if(c&&!m[c])m[c]=t.id}list.tiers.slice(0,9).forEach((t,i)=>m[i+1]??=t.id);return m}
+
+const cropOf=it=>it.crop||{z:1,x:.5,y:it.ch?0:.5};
+const setCrop=(e,c)=>{e.style.setProperty('--z',c.z);e.style.setProperty('--x',c.x*100+'%');e.style.setProperty('--y',c.y*100+'%')};
+/* both sites keep a larger file next to the thumbnail */
+const fullOf=it=>it.img?.replace('t.vndb.org/cv.t/','t.vndb.org/cv/').replace(/(anilistcdn\/media\/\w+\/cover)\/medium\//,'$1/large/');
+
+/* ---------- rendering ---------- */
+const sel=new Set();let anchor=null,hover=null,query='';
+const cards=new Map();
+function card(id,big){
+  const it=list.items[id];let e=cards.get(id);
+  if(!e||e.it!==it){
+    e=h('div',{class:'card',tabIndex:-1,role:'group'});e.dataset.card=id;e.it=it;
+    if(it.img){const im=h('img',{alt:'',loading:'lazy',decoding:'async',draggable:false,referrerPolicy:'no-referrer',src:it.img});im.onerror=()=>{if(im.src!==it.img)im.src=it.img;else e.classList.add('noimg')};setCrop(e,cropOf(it));e.append(im)}else e.classList.add('noimg');
+    e.append(h('div',{class:'t'}));
+    if(it.url)e.append(h('a',{class:'c l',href:it.url,target:'_blank',rel:'noopener',tabIndex:-1,'aria-label':'Open page',title:'Open page',draggable:false},icon('link')));
+    e.append(h('button',{class:'c x',tabIndex:-1,'aria-label':'Remove',title:'Remove',onclick:ev=>{ev.stopPropagation();removeIds([id])}},icon('x')));
+    cards.set(id,e);
+  }
+  const pic_=e.querySelector('img'),want=big===true?fullOf(it):it.img;if(pic_&&e.want!==want){if(e.want||want!==it.img)pic_.src=want;e.want=want}
+  e.querySelector('.t').textContent=name(it);e.setAttribute('aria-label',name(it)+(sel.has(id)?', selected':''));
+  e.classList.toggle('blur',blurred(it));e.classList.toggle('sel',sel.has(id));e.classList.remove('dragging','fit');e.style.display='';
+  e.tabIndex=sel.has(id)?0:-1;return e;
+}
+const benchView=()=>{const q=query.trim().toLowerCase();return q?list.bench.filter(i=>{const it=list.items[i];return(it.title+' '+(it.alt||'')+' '+(it.from||'')).toLowerCase().includes(q)}):list.bench};
+function render(){
+  const hadFocus=document.activeElement?.closest?.('.card');
+  const R=document.documentElement;R.style.setProperty('--size',S.size+'px');R.style.setProperty('--ratio',S.shape);
+  const G=GRID();const M=MEME();document.body.classList.toggle('m',M);$('gopts').hidden=M;$('mopts').hidden=$('munder').hidden=!M;$('main').className=M?'mememode':G?'gridmode':S.side?'sideways':'';tabs($('modes'),mode);$('tiers').hidden=$('under').hidden=$('b-score').hidden=G;$('gridw').hidden=!G;$('bname').textContent=M?'Library':G?'Not placed':'Unranked';$('benchw').setAttribute('aria-label',$('bname').textContent);document.body.classList.toggle('reveal',S.reveal);document.body.classList.toggle('g',GRID());
+  if(document.activeElement!==$('title'))$('title').value=list.title;
+  document.title=(list.title||'Tier list');
+  if(G)renderGrid();
+  $('tiers').replaceChildren(...(G?[]:list.tiers).map((t,i)=>{
+    const nm=h('div',{class:'name',spellcheck:false,textContent:t.name,role:'textbox','aria-label':'Tier label'});
+    nm.contentEditable='true';
+    nm.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nm.blur()}if(e.key==='Escape'){nm.textContent=t.name;nm.blur()}});
+    nm.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))});
+    nm.addEventListener('blur',()=>{const v=nm.textContent.trim().slice(0,80);if(v!==t.name)setTimeout(()=>commit(l=>{const x=l.tiers.find(x=>x.id===t.id);if(x)x.name=v}))});
+    const lab=h('div',{class:'label'},nm,S.count?h('div',{class:'n',textContent:t.ids.length,title:plural(t.ids.length,'entry')}):null);
+    lab.style.background=t.color;lab.style.color=inkOn(t.color);
+    const drop=h('div',{class:'drop'},...t.ids.map(i=>card(i)));drop.dataset.id=t.id;
+    const shift=d=>commit(l=>{const[x]=l.tiers.splice(i,1);l.tiers.splice(i+d,0,x)});
+    return h('div',{class:'tier'},lab,drop,h('div',{class:'side'},
+      h('button',{'aria-label':`Edit tier ${t.name}`,title:'Edit tier',onclick:()=>openTier(t.id)},icon('gear')),
+      h('div',{},h('button',{'aria-label':`Move tier ${t.name} up`,title:'Move up',disabled:!i,onclick:()=>shift(-1)},icon('up')),h('button',{'aria-label':`Move tier ${t.name} down`,title:'Move down',disabled:i===list.tiers.length-1,onclick:()=>shift(1)},icon('down')))));
+  }));
+  const v=benchView(),n=list.bench.length;
+  $('bcount').textContent=v.length===n?n:`${v.length} of ${n}`;
+  $('bench').replaceChildren(...v.map(i=>card(i)));
+  if(!v.length)$('bench').append(emptyBench(n));
+  if(!sel.size){const f=document.querySelector('.card');if(f)f.tabIndex=0}
+  $('b-undo').disabled=!undoS.length;$('b-redo').disabled=!redoS.length;
+  for(const k of cards.keys())if(!list.items[k])cards.delete(k);
+  if(hover&&!list.items[hover])hover=null;
+  bar();
+  if(hadFocus)(sel.size?cards.get([...sel].at(-1)):null)?.focus({preventScroll:true});
+}
+function renderGrid(){
+  const b=$('board'),l=list;b.classList.toggle('meme',MEME());b.classList.toggle('lines',!!l.lines);
+  if(MEME()){
+    b.classList.remove('bare');b.style.setProperty('--n',l.cols);b.style.setProperty('--gr',l.shape);
+    $('m-cols').value=l.cols;$('m-lines').value=l.lines?'1':'';$('m-fit').value=l.fill?'1':'';$('m-names').checked=l.names;
+    b.replaceChildren(...l.tiers.map(t=>{const id=t.ids[0],k=id&&card(id,true);if(k)k.classList.toggle('fit',fits(l.items[id]));
+      const c=h('div',{class:'cell'},k||h('button',{class:'plus','aria-label':`Fill ${t.name}`,onclick:()=>{if(sel.size)place(ordered(sel),t.id);else openAdd(undefined,t.id)}},icon('plus')));c.dataset.id=t.id;
+      return h('div',{class:'box'},c,h('button',{class:'lb',textContent:t.name||'–',title:'Edit label',onclick:()=>openTier(t.id)}),l.names?h('div',{class:'cap',textContent:id?name(l.items[id]):''}):null)}));
+    return;
+  }b.style.setProperty('--n',l.size);b.style.setProperty('--gr',l.shape);b.style.setProperty('--gb',l.bg);b.style.setProperty('--gi',inkOn(l.bg));b.classList.toggle('bare',l.bg!=='#000000');
+  $('g-size').value=l.size;$('g-shape').value=l.shape;$('g-bg').value=l.bg;$('g-names').checked=l.names;
+  b.replaceChildren(...l.tiers.map((t,i)=>{const id=t.ids[0];
+    const c=h('div',{class:'cell'},id?card(id,true):h('button',{class:'plus','aria-label':`Fill square ${i+1}`,onclick:()=>{if(sel.size)place(ordered(sel),t.id);else openAdd(undefined,t.id)}},icon('plus')));c.dataset.id=t.id;
+    return h('div',{},c,l.names?h('div',{class:'cap',textContent:id?name(l.items[id]):''}):null)}));
+}
+const fits=it=>MEME()&&!list.fill&&!it.crop;
+function resizeGrid(n){commit(l=>{const T=cellsOf(n);l.tiers.forEach((t,i)=>{if(T[i])T[i].ids=t.ids});l.bench.unshift(...l.tiers.slice(T.length).flatMap(t=>t.ids));l.size=n;l.tiers=T;if(/^My \d×\d$/.test(l.title))l.title=`My ${n}×${n}`})}
+function emptyBench(n){
+  if(n)return h('div',{class:'empty'},h('p',{textContent:'Nothing here matches that filter.'}),h('button',{textContent:'Clear filter',onclick:()=>{$('q').value=query='';render()}}));
+  if(Object.keys(list.items).length)return h('div',{class:'empty'},h('p',{textContent:MEME()?'Titles you import or take off wait here. Placing one keeps it here too, so it can fill several boxes.':GRID()?'Cards you take off the grid wait here.':'Everything is ranked. Drop a card here to unrank it.'}));
+  const inp=h('input',{placeholder:'VNDB username','aria-label':'VNDB username',value:S.vndb,autocomplete:'off',spellcheck:false});
+  return h('div',{class:'empty'},h('p',{textContent:MEME()?'Click a box to search for a title or character. To pick from your own list, enter your VNDB username.':GRID()?'Click a square to search for a character, visual novel, anime or manga. To pick from your own list, enter your VNDB username.':'Enter your VNDB username to pull in your list, or use Add to search one by one.'}),
+    h('form',{onsubmit:e=>{e.preventDefault();S.vndb=inp.value.trim();saveS();openImport('vndb')}},inp,h('button',{class:'main',textContent:'Load lists'})));
+}
+function bar(){
+  const b=$('bar');b.hidden=!sel.size;if(!sel.size)return;
+  const ids=ordered(sel),one=ids.length===1?list.items[ids[0]]:null,at=one&&where(ids[0]);
+  b.replaceChildren(h('div',{class:'in'},h('div',{class:'nm',textContent:one?name(one)+(one.vote?`  ·  ${one.vote/10}`:''):`${ids.length} selected`}),
+    h('div',{class:'ts'},...list.tiers.map(t=>{const x=h('button',{textContent:t.name||'–',title:MEME()?t.name:GRID()?`Move to square ${t.name}`:`Move to ${t.name}`,disabled:at===t.id,onclick:()=>place(ids,t.id)});x.style.background=t.color;x.style.color=inkOn(t.color);return x})),
+    ids.some(i=>where(i)!=='bench')?h('button',{textContent:GRID()?'Take off':'Unrank',onclick:()=>place(ids,'bench')}):h('button',{textContent:'Remove',onclick:()=>removeIds(ids)}),
+    one?.img?h('button',{textContent:'Crop',onclick:()=>openCrop(ids[0])}):null,
+    one?.url?h('a',{class:'btn',href:one.url,target:'_blank',rel:'noopener',textContent:'Open'}):null,
+    h('button',{class:'ico','aria-label':'Clear selection',onclick:()=>{sel.clear();render()}},icon('x'))));
+}
+let toastT;function toast(msg,un){clearTimeout(toastT);$('toast').replaceChildren(msg,...(un?[h('button',{textContent:'Undo',onclick:()=>{undo();$('toast').hidden=true}})]:[]));
+  const host=document.querySelector('dialog[open]')||document.body;host.append($('toast'));$('toast').hidden=false;toastT=setTimeout(()=>$('toast').hidden=true,5000)}
+
+/* ---------- actions ---------- */
+function place(ids,to){
+  let next=null;
+  if(S.next&&!MEME()&&to!=='bench'&&ids.length===1&&sel.has(ids[0])&&where(ids[0])==='bench'){const v=benchView(),i=v.indexOf(ids[0]);next=v[i+1]??v[i-1]??null;sel.clear();if(next)sel.add(anchor=next)}
+  move(ids,to);if(next)cards.get(next).scrollIntoView({block:'nearest'});
+}
+function removeIds(ids){
+  const gone=ids.filter(i=>where(i)==='bench'),back=ids.filter(i=>where(i)!=='bench');
+  commit(l=>{detach(l,gone);release(l,back)});
+  if(gone.length)toast(`Removed ${plural(gone.length,'entry')}.`,true);
+}
+function pick(id,e={}){
+  if(e.shiftKey&&anchor){const k=[...document.querySelectorAll('.card')].map(c=>c.dataset.card);const a=k.indexOf(anchor),b=k.indexOf(id);if(a>=0)for(const i of k.slice(Math.min(a,b),Math.max(a,b)+1))sel.add(i)}
+  else if(e.ctrlKey||e.metaKey){sel.has(id)?sel.delete(id):sel.add(id);anchor=id}
+  else{const only=sel.size===1&&sel.has(id);sel.clear();if(!only)sel.add(id);anchor=id}
+  render();
+}
+/* score cutoffs: a tier's own minimum, or 9, 8, 7… down to 0 for the last tier */
+const minOf=(t,i,T=list.tiers)=>t.min??(i===T.length-1?0:Math.max(0,9-i));
+function tierFor(T,vote){let best=null,m=-1;T.forEach((t,i)=>{const x=minOf(t,i,T);if(vote/10>=x&&x>m){m=x;best=t}});return best}
+function placeByScore(all){
+  let n=0;commit(l=>{const src=all?[...l.tiers.flatMap(t=>t.ids),...l.bench]:l.bench;
+    const go=src.filter(i=>l.items[i].vote&&tierFor(l.tiers,l.items[i].vote)).sort((a,b)=>l.items[b].vote-l.items[a].vote);n=go.length;
+    detach(l,go);for(const i of go)tierFor(l.tiers,l.items[i].vote).ids.push(i)});return n}
+/* add/refresh entries; existing ones keep their place */
+function addItems(items,byScore){
+  let added=0;
+  commit(l=>{const have=new Set([...l.bench,...l.tiers.flatMap(t=>t.ids)]);
+    for(const it of items){const old=l.items[it.id];l.items[it.id]=old?{...old,...Object.fromEntries(Object.entries(it).filter(([,v])=>v!=null))}:it;
+      if(have.has(it.id))continue;have.add(it.id);added++;
+      ((byScore&&it.vote&&tierFor(l.tiers,it.vote)?.ids)||l.bench).push(it.id)}});
+  return added;
+}
+
+/* ---------- pointer: click, drag, long-press ---------- */
+let P=null,noClick=false;
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')hover=e.target.closest?.('.card')?.dataset.card??null});
+document.addEventListener('pointerdown',e=>{
+  const c=e.target.closest('.card');if(!c||P||e.button||e.target.closest('.c'))return;
+  P={id:e.pointerId,c,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,touch:e.pointerType!=='mouse',on:false};
+  if(P.touch)P.t=setTimeout(()=>{if(P&&!P.on)startDrag()},260);
+});
+document.addEventListener('pointermove',e=>{
+  if(!P||e.pointerId!==P.id)return;P.cx=e.clientX;P.cy=e.clientY;
+  if(!P.on){const d=Math.hypot(P.cx-P.x,P.cy-P.y);if(P.touch){if(d>9)endDrag(false)}else if(d>5)startDrag();return}
+  dragTo();
+});
+document.addEventListener('pointerup',e=>{if(P&&e.pointerId===P.id)endDrag(true)});
+document.addEventListener('pointercancel',e=>{if(P&&e.pointerId===P.id&&!(P.touch&&P.on))endDrag(false)});
+/* once a long-press drag is on, touch events drive it: browsers may cancel the pointer stream */
+document.addEventListener('touchmove',e=>{if(!P?.on)return;if(e.cancelable)e.preventDefault();P.cx=e.touches[0].clientX;P.cy=e.touches[0].clientY;dragTo()},{passive:false});
+document.addEventListener('touchend',()=>{if(P?.on)endDrag(true)});
+document.addEventListener('touchcancel',()=>{if(P?.on)endDrag(false)});
+document.addEventListener('contextmenu',e=>{if(P?.touch&&e.target.closest('.card'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.closest?.('.card'))e.preventDefault()});
+function startDrag(){
+  const id=P.c.dataset.card;P.on=true;P.main=id;P.ids=sel.has(id)?ordered(sel):[id];
+  const r=P.c.getBoundingClientRect();P.ox=P.x-r.left;P.oy=P.y-r.top;
+  P.g=P.c.cloneNode(true);P.g.className='card ghost'+(P.c.classList.contains('blur')?' blur':'')+(P.c.classList.contains('noimg')?' noimg':'');P.g.style.overflow='hidden';P.g.style.width=r.width+'px';P.g.style.height=r.height+'px';
+  if(P.ids.length>1){P.g.append(h('b',{textContent:P.ids.length}))}
+  document.body.append(P.g);document.body.classList.add('drag-on');
+  P.h=P.c.cloneNode(true);P.h.classList.add('dragging');P.h.classList.remove('sel');P.c.before(P.h);
+  for(const i of P.ids)cards.get(i).style.display='none';
+  if(P.touch)navigator.vibrate?.(15);
+  dragTo();P.raf=requestAnimationFrame(autoScroll);
+}
+function dragTo(){
+  P.g.style.transform=`translate(${P.cx-P.ox}px,${P.cy-P.oy}px)`;
+  const el=document.elementFromPoint(P.cx,P.cy);
+  const cell=el?.closest('.cell');P.over=cell||null;
+  const d=cell||el?.closest('.drop')||el?.closest('.tier')?.querySelector('.drop')||el?.closest('.benchwrap')?.querySelector('.drop');
+  document.querySelectorAll('.over').forEach(x=>x!==d&&x.classList.remove('over'));
+  if(!d)return;d.classList.add('over');if(cell)return;
+  const skip=new Set(P.ids);let ref=null;
+  for(const c of d.querySelectorAll('.card')){if(c===P.h||skip.has(c.dataset.card))continue;const r=c.getBoundingClientRect();if(P.cy<r.top||(P.cy<=r.bottom&&P.cx<r.left+r.width/2)){ref=c;break}}
+  let n=P.h.nextElementSibling;while(n&&skip.has(n.dataset.card))n=n.nextElementSibling;
+  if(P.h.parentNode!==d||n!==ref)d.insertBefore(P.h,ref);
+}
+function autoScroll(){
+  if(!P?.on)return;const m=70,H=innerHeight;const v=P.cy<m?P.cy-m:P.cy>H-m?P.cy-H+m:0;
+  if(v){const y=scrollY;scrollBy(0,v/4);const b=$('bench');if(S.side&&b.matches('.over'))b.scrollTop+=v/4;if(scrollY!==y)dragTo()}
+  P.raf=requestAnimationFrame(autoScroll);
+}
+function endDrag(ok){
+  const p=P;P=null;clearTimeout(p.t);if(!p.on)return;
+  cancelAnimationFrame(p.raf);p.g.remove();document.body.classList.remove('drag-on');document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+  noClick=true;setTimeout(()=>noClick=false,50);
+  if(!ok){render();return}
+  if(p.over){move(p.ids,p.over.dataset.id);return}
+  const to=p.h.parentNode.dataset.id;let n=p.h.nextElementSibling;while(n&&(!n.dataset.card||p.ids.includes(n.dataset.card)))n=n.nextElementSibling;
+  const was=box(to),cur=was.filter(i=>!p.ids.includes(i));const at=n?cur.indexOf(n.dataset.card):cur.length;
+  const nxt=[...cur];nxt.splice(at,0,...p.ids);
+  if(nxt.join()===was.join())render();else move(p.ids,to,n?.dataset.card);
+}
+document.addEventListener('click',e=>{
+  if(noClick){noClick=false;e.preventDefault();return}
+  if(e.target.closest('.c'))return;
+  const c=e.target.closest('.card');
+  if(c)pick(c.dataset.card,e);
+  else if(sel.size&&!e.target.closest('#bar,button,input,select,dialog,.name,#toast')){sel.clear();render()}
+});
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown',e=>{
+  if(P?.on){if(e.key==='Escape')endDrag(false);return}
+  const typing=e.target.closest?.('input,textarea,select,[contenteditable=true]');
+  if(document.querySelector('dialog[open]'))return;
+  if(typing){if(e.key==='Escape'&&e.target.id==='q'){$('q').value=query='';$('q').blur();render()}return}
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&!e.altKey){if(k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(k==='y'){e.preventDefault();redo()}return}
+  if(e.altKey||e.isComposing)return;
+  if(e.key==='/'){e.preventDefault();$('q').focus();return}
+  if(e.key==='?'){openD('d-help');return}
+  if(e.key==='Escape'){if(sel.size){sel.clear();render()}return}
+  const focused=e.target.closest?.('.card')?.dataset.card;
+  if((e.key==='Enter'||e.key===' ')&&focused&&e.target.matches('.card')){e.preventDefault();pick(focused,e);return}
+  if(e.key.startsWith('Arrow')){arrows(e,focused);return}
+  const ids=sel.size?ordered(sel):hover?[hover]:focused?[focused]:[];if(!ids.length)return;
+  if(e.key==='Backspace'){e.preventDefault();const up=ids.filter(i=>where(i)!=='bench');if(up.length)place(up,'bench');return}
+  if(e.key==='Delete'){e.preventDefault();removeIds(ids);return}
+  const m=keymap();
+  if(m[k]){e.preventDefault();if(ids.some(i=>where(i)!==m[k]))place(ids,m[k]);return}
+  if(k==='o'&&ids.length===1){cards.get(ids[0]).querySelector('a')?.focus()}
+});
+function arrows(e,focused){
+  const cur=[...sel].at(-1)??focused;if(!cur){const f=document.querySelector('.card');if(f&&sel.size===0&&document.activeElement===document.body)return;return}
+  e.preventDefault();const dir=e.key.slice(5),h_=dir==='Left'||dir==='Right',d=dir==='Left'||dir==='Up'?-1:1;
+  if(e.shiftKey){
+    const at=where(cur),order=[...list.tiers.map(t=>t.id),'bench'];
+    if(GRID()&&at!=='bench'){const t=list.tiers[list.tiers.findIndex(t=>t.id===at)+d*(h_?1:PER())];if(t)move([cur],t.id);else if(!h_&&d>0)move([cur],'bench')}
+    else if(GRID()&&!h_){if(d<0)move([cur],list.tiers.at(-1).id)}
+    else if(h_){const b=box(at),i=b.indexOf(cur),j=i+d;if(j<0||j>=b.length)return;commit(()=>{const x=box(at);x.splice(i,1);x.splice(j,0,cur)})}
+    else{const to=order[order.indexOf(at)+d];if(to)move([cur],to)}
+  }else{
+    const all=[...document.querySelectorAll('.card')];let t;
+    if(h_)t=all[all.indexOf(cards.get(cur))+d];
+    else{const r=cards.get(cur).getBoundingClientRect();let best=1e9;for(const c of all){const q=c.getBoundingClientRect(),dy=(q.top-r.top)*d;if(dy<5)continue;const s=dy*1000+Math.abs(q.left-r.left);if(s<best){best=s;t=c}}}
+    if(!t)return;sel.clear();sel.add(anchor=t.dataset.card);render();
+  }
+  const c=cards.get([...sel].at(-1)??cur);c?.focus({preventScroll:true});c?.scrollIntoView({block:'nearest'});
+}
+
+/* ---------- data sources ---------- */
+class Fail extends Error{}
+/* a sandboxed preview (such as a chat app's file viewer) blocks every outside request: say so instead of blaming the network */
+let walled=false;document.addEventListener('securitypolicyviolation',e=>{if(/connect-src|default-src/.test(e.effectiveDirective))walled=true});
+const unreachable=async u=>{await sleep(50);const w=new URL(u).host;return new Fail(walled||self!==top?`This preview blocks connections to ${w}. Download the file and open it in your browser (Chrome, Firefox, Edge or Safari).`:navigator.onLine===false?'You appear to be offline.':`Couldn't reach ${w}. If you're online, an ad blocker, privacy extension or VPN may be blocking it.`)};
+async function req(url,body){
+  for(let n=0;;n++){
+    let r;try{r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}:{})}catch{throw await unreachable(url)}
+    if(r.status===429&&n<4){await sleep(1000*Math.min(60,+r.headers.get('Retry-After')||15));continue}
+    if(r.status===404)throw new Fail('No user found with that name, or the list is private.');
+    if(!r.ok)throw new Fail(`${new URL(url).host} answered with an error (${r.status}). Try again in a minute.`);
+    return r.json();
+  }
+}
+const VAPI='https://api.vndb.org/kana/',VF=['title','alttitle','released','image.url','image.thumbnail','image.sexual','image.violence'];
+const vn=(v,vote)=>({id:v.id,title:v.title,alt:v.alttitle||null,url:'https://vndb.org/'+v.id,img:v.image?.thumbnail||v.image?.url||null,sexual:v.image?.sexual||0,violence:v.image?.violence||0,date:v.released||null,vote:vote||null});
+async function vnByIds(ids){const out=[];for(let i=0;i<ids.length;i+=100){const part=ids.slice(i,i+100);const r=await req(VAPI+'vn',{filters:['or',...part.map(x=>['id','=',x])],fields:VF.join(),results:100});out.push(...r.results.map(v=>vn(v)))}return out}
+const CF='name,original,image.url,image.sexual,image.violence,vns.id,vns.title,vns.role,vns.spoiler';
+const vch=c=>({id:c.id,title:c.name,alt:c.original||null,url:'https://vndb.org/'+c.id,img:c.image?.url||null,sexual:c.image?.sexual||0,violence:c.image?.violence||0,date:null,vote:null,ch:true,from:(c.vns?.find(v=>v.role==='main')||c.vns?.find(v=>v.role==='primary')||c.vns?.[0])?.title||null});
+async function vchByIds(ids){const out=[];for(let i=0;i<ids.length;i+=100){const part=ids.slice(i,i+100);out.push(...(await req(VAPI+'character',{filters:['or',...part.map(x=>['id','=',x])],fields:CF,results:100})).results.map(vch))}return out}
+const AC='id name{full native} image{large} media(perPage:1,sort:POPULARITY_DESC){nodes{title{romaji}}}';
+const ach=c=>({id:'al-ch-'+c.id,title:c.name.full,alt:c.name.native||null,url:'https://anilist.co/character/'+c.id,img:c.image?.large||null,sexual:0,violence:0,date:null,vote:null,ch:true,from:c.media?.nodes?.[0]?.title.romaji||null});
+async function achByIds(ids){const out=[];for(let i=0;i<ids.length;i+=50)out.push(...(await ANI(`query($i:[Int]){Page(perPage:50){characters(id_in:$i){${AC}}}}`,{i:ids.slice(i,i+50)})).Page.characters.map(ach));return out}
+/* whole casts, main characters first. VNDB lists a character once per release, so take its best role and lowest spoiler level */
+const RANK=['main','primary','side','appears'];
+async function vnCast(v){
+  const out=[];for(let page=1,more=true;more;page++){const r=await req(VAPI+'character',{filters:['vn','=',['id','=',v.id]],fields:CF,results:100,page});out.push(...r.results);more=r.more}
+  const rows=out.map(c=>{const here=c.vns.filter(x=>x.id===v.id);return{it:{...vch(c),from:v.title},rank:Math.min(...here.map(x=>RANK.indexOf(x.role)),9),sp:Math.min(...here.map(x=>x.spoiler||0),2)}}).sort((a,b)=>a.rank-b.rank);
+  const keep=S.spoil?rows:rows.filter(x=>!x.sp);return{items:keep.map(x=>x.it),hid:rows.length-keep.length};
+}
+async function aniCast(m){
+  const out=[];for(let p=1,more=true;more&&p<=40;p++){const c=(await ANI(`query($i:Int,$p:Int){Media(id:$i){characters(page:$p,perPage:25,sort:[ROLE,RELEVANCE,ID]){pageInfo{hasNextPage} nodes{${AC}}}}}`,{i:+m.id.split('-').pop(),p})).Media.characters;out.push(...c.nodes);more=c.pageInfo.hasNextPage}
+  return{items:[...new Map(out.map(c=>[c.id,{...ach(c),from:m.title}])).values()],hid:0};
+}
+/* favourites come 25 at a time */
+async function achFavs(n){const out=[];for(let p=1,more=true;more&&p<=20;p++){const c=(await ANI(`query($n:String,$p:Int){User(name:$n){favourites{characters(page:$p,perPage:25){pageInfo{hasNextPage} nodes{${AC}}}}}}`,{n,p})).User?.favourites?.characters;out.push(...(c?.nodes||[]).map(ach));more=!!c?.pageInfo.hasNextPage}return out}
+const AF='id idMal isAdult title{romaji english native} coverImage{large medium} startDate{year month day}';
+const ANI=async(query,variables)=>{const r=await req('https://graphql.anilist.co',{query,variables});if(r.errors)throw new Fail(r.errors[0].message);return r.data};
+const adate=d=>d?.year?[d.year,d.month,d.day].filter(Boolean).map((x,i)=>i?String(x).padStart(2,0):x).join('-'):null;
+const ani=(m,type,vote)=>({id:`al-${type.toLowerCase()}-${m.id}`,title:m.title.romaji||m.title.english||m.title.native,alt:m.title.native||null,url:`https://anilist.co/${type.toLowerCase()}/${m.id}`,img:m.coverImage?.large||m.coverImage?.medium||null,sexual:m.isAdult?2:0,violence:0,date:adate(m.startDate),vote:vote||null});
+async function aniByIds(ids,type,mal,progress){const out=new Map();for(let i=0;i<ids.length;i+=50){progress?.(i,ids.length);const d=await ANI(`query($i:[Int]){Page(perPage:50){media(${mal?'idMal_in':'id_in'}:$i,type:${type}){${AF}}}}`,{i:ids.slice(i,i+50)});for(const m of d.Page.media)out.set(mal?m.idMal:m.id,m)}return out}
+const malItem=(id,type,title,m,vote)=>({...(m?ani(m,type):{title,alt:null,img:null,sexual:0,violence:0,date:null}),title:title||m?.title.romaji||`MAL ${type.toLowerCase()} ${id}`,id:`mal-${type.toLowerCase()}-${id}`,url:`https://myanimelist.net/${type.toLowerCase()}/${id}`,vote:vote||null});
+
+/* ---------- dialogs ---------- */
+for(const d of document.querySelectorAll('dialog')){
+  d.querySelector('.dh').append(h('button',{class:'ico','aria-label':'Close',onclick:()=>d.close()},icon('x')));
+  let down;d.addEventListener('pointerdown',e=>down=e.target===d);d.addEventListener('click',e=>{if(e.target===d&&down)d.close()});
+  d.addEventListener('close',()=>{document.body.append($('toast'))});
+}
+const openD=id=>{if(!$(id).open)$(id).showModal()};
+const tabs=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+const onTab=(el,fn)=>el.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v)fn(v)});
+
+/* import */
+let IM={src:'vndb',lists:[],tok:0};
+function openImport(src=IM.src){
+  IM={src,lists:[],tok:IM.tok+1};tabs($('srcs'),src);
+  $('im-user').hidden=src==='mal';$('im-mal').hidden=src!=='mal';$('im-type').hidden=src!=='anilist';
+  $('im-lab').textContent=src==='vndb'?'VNDB username, or ID such as u2':'AniList username';
+  $('im-name').value=S[src]||'';$('im-type').value=S.atype;$('im-place').checked=S.place;$('im-file').value='';
+  $('im-map').textContent=list.tiers.map((t,i)=>`${t.name}: ${minOf(t,i)}+`).join(', ')+'. Unrated entries stay unranked.';
+  drawLists();$('im-msg').className='';$('im-msg').textContent='';openD('d-import');
+  if(src!=='mal'&&S[src])loadLists();else if(src!=='mal')$('im-name').focus();
+}
+function drawLists(){
+  $('im-lists').replaceChildren(...IM.lists.map(l=>h('label',{class:'ck'},h('input',{type:'checkbox',checked:l.on,onchange:e=>{l.on=e.target.checked;upd()}}),h('span',{},l.name+' ',h('small',{textContent:l.count})))));
+  $('im-go').hidden=!IM.lists.length;$('im-placew').hidden=GRID()||!IM.lists.length;upd();
+}
+const upd=()=>$('im-go').disabled=!IM.lists.some(l=>l.on);
+const busy=(m,err)=>{$('im-msg').className=err?'err':'';$('im-msg').textContent=m};
+async function loadLists(){
+  const src=IM.src,tok=++IM.tok;let nm=$('im-name').value.trim();if(!nm)return;
+  nm=nm.replace(/^https?:\/\/(www\.)?(vndb\.org|anilist\.co\/user)\//,'').replace(/\/.*$/,'');
+  IM.lists=[];drawLists();busy('Loading lists…');
+  try{
+    let lists;
+    if(src==='vndb'){
+      const u=(await req(VAPI+'user?q='+encodeURIComponent(nm)))[nm];if(!u)throw new Fail(`VNDB has no user called “${nm}”.`);
+      const r=await req(`${VAPI}ulist_labels?user=${u.id}&fields=count`);IM.uid=u.id;nm=u.username;
+      lists=r.labels.filter(l=>l.count).map(l=>({id:l.id,name:l.label,count:l.count,on:S.vlabels?S.vlabels.includes(l.id):l.id===2||l.id===7}));
+      if(lists.length&&!lists.some(l=>l.on))lists[0].on=true;
+    }else{
+      S.atype=$('im-type').value;
+      const d=await ANI(`query($n:String,$t:MediaType){MediaListCollection(userName:$n,type:$t){lists{name entries{score(format:POINT_100) media{${AF}}}}}}`,{n:nm,t:S.atype});
+      lists=(d.MediaListCollection?.lists||[]).map(l=>({name:l.name,count:l.entries.length,on:/^Completed/.test(l.name),get:()=>l.entries.map(e=>ani(e.media,S.atype,e.score))}));
+    }
+    if(src==='anilist')try{const f=await achFavs(nm);if(f.length)lists.push({name:'Favourite characters',count:f.length,on:GRID(),get:()=>f});if(GRID()&&f.length)lists.forEach(l=>l.on=l.name==='Favourite characters')}catch{}
+    if(tok!==IM.tok)return;
+    S[src]=nm;saveS();$('im-name').value=nm;IM.lists=lists;drawLists();
+    busy(lists.length?'':'This list is empty or private.');
+  }catch(e){if(tok===IM.tok)busy(msgOf(e),true)}
+}
+const msgOf=e=>{if(!(e instanceof Fail))console.error(e);return e instanceof Fail?e.message:'Something went wrong reading that. Try again.'};
+$('im-user').addEventListener('submit',e=>{e.preventDefault();loadLists()});
+$('im-type').addEventListener('change',()=>{if($('im-name').value.trim())loadLists()});
+onTab($('srcs'),openImport);
+$('im-place').addEventListener('change',e=>{S.place=e.target.checked;saveS()});
+$('im-file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;const tok=++IM.tok;
+  try{
+    const head=new Uint8Array(await f.slice(0,2).arrayBuffer());
+    const txt=head[0]===31&&head[1]===139?await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).text():await f.text();
+    const doc=new DOMParser().parseFromString(txt,'text/xml');const g=(n,t)=>n.getElementsByTagName(t)[0]?.textContent.trim();
+    const rows=[...doc.querySelectorAll('myanimelist > anime, myanimelist > manga')].map(n=>{const a=n.tagName==='anime';return{type:a?'ANIME':'MANGA',id:+g(n,a?'series_animedb_id':'manga_mangadb_id'),title:g(n,a?'series_title':'manga_title'),vote:+g(n,'my_score')*10,status:g(n,'my_status')||'Other'}}).filter(r=>r.id);
+    if(!rows.length)throw new Fail("That file isn't a MyAnimeList export, or it has no entries.");
+    if(tok!==IM.tok)return;
+    IM.lists=[...Map.groupBy?Map.groupBy(rows,r=>r.status):rows.reduce((m,r)=>m.set(r.status,[...(m.get(r.status)||[]),r]),new Map())].map(([k,v])=>({name:k,count:v.length,on:k==='Completed',rows:v}));
+    drawLists();busy('');
+  }catch(e){busy(msgOf(e),true)}
+});
+$('im-go').addEventListener('click',async()=>{
+  const on=IM.lists.filter(l=>l.on),tok=++IM.tok;let items=[];$('im-go').disabled=true;busy('Importing…');
+  try{
+    if(IM.src==='vndb'){
+      S.vlabels=on.map(l=>l.id);saveS();const f=on.map(l=>['label','=',l.id]);
+      for(let page=1,more=true;more;page++){const r=await req(VAPI+'ulist',{user:IM.uid,filters:f.length>1?['or',...f]:f[0],fields:'vote,'+VF.map(x=>'vn.'+x).join(),results:100,page});if(tok!==IM.tok)return;items.push(...r.results.map(x=>vn({...x.vn,id:x.id},x.vote)));more=r.more;busy(`Importing… ${items.length} so far`)}
+    }else if(IM.src==='anilist')items=on.flatMap(l=>l.get());
+    else{const rows=on.flatMap(l=>l.rows);for(const type of['ANIME','MANGA']){const rs=rows.filter(r=>r.type===type);if(!rs.length)continue;const m=await aniByIds(rs.map(r=>r.id),type,true,(a,b)=>busy(`Finding covers… ${a} of ${b}`));if(tok!==IM.tok)return;items.push(...rs.map(r=>malItem(r.id,type,r.title,m.get(r.id),r.vote)))}}
+    if(tok!==IM.tok)return;
+    items=[...new Map(items.map(i=>[i.id,i])).values()].sort((a,b)=>(b.vote||0)-(a.vote||0));
+    const n=addItems(items,S.place&&!GRID());$('d-import').close();
+    toast(n?`Added ${plural(n,'entry')}.`+(n<items.length?` ${items.length-n} already here.`:''):'Everything in those lists is already here.',n>0);
+  }catch(e){if(tok===IM.tok)busy(msgOf(e),true)}finally{upd()}
+});
+$('d-import').addEventListener('close',()=>IM.tok++);
+$('b-import').addEventListener('click',()=>openImport());
+
+/* add */
+let addSrcs={tier:'vndb',grid:'vnch',meme:'vndb'},addSrc='vndb',at=0,atm,target=null;
+const slot=()=>GRID()?list.tiers.find(t=>t.id===target&&!t.ids.length)||list.tiers.find(t=>!t.ids.length):null;
+const bySrc=()=>S.bysrc&&(addSrc==='vnch'||addSrc==='alch');
+const slotMsg=()=>{const t=slot();if(bySrc()){$('a-to').hidden=false;$('a-to').textContent=`The whole cast goes to ${$('bname').textContent}.`;return}$('a-to').hidden=!GRID();$('a-to').textContent=t?`Next pick goes to ${MEME()?`“${t.name}”`:`square ${t.name}`}.`:MEME()?'Every box is full, so new picks go to the library.':'The grid is full, so new picks go to Not placed.'};
+function addOne(it){
+  const t=slot(),one=!!target;let n=0;
+  if(t){commit(l=>{if(!MEME()&&where(it.id))return;n=1;const id=MEME()?inst(l,it):it.id;l.items[id]={...it,id};l.tiers.find(x=>x.id===t.id).ids=[id]})}else n=addItems([it]);
+  target=null;slotMsg();if(one&&n)$('d-add').close();return n}
+function openAdd(v=addSrcs[mode],to){if(to!==undefined||!$('d-add').open)target=to||null;addSrc=addSrcs[mode]=v;slotMsg();if(!$('d-add').open){$('a-q').value='';$('hits').replaceChildren()}tabs($('adds'),v);$('a-search').hidden=v==='custom';$('a-custom').hidden=v!=='custom';$('a-srcw').hidden=v!=='vnch'&&v!=='alch';$('a-spw').hidden=v!=='vnch'||!S.bysrc;$('a-src').checked=S.bysrc;$('a-sp').checked=S.spoil;$('a-q').placeholder=bySrc()?v==='vnch'?'Visual novel title, v17, or a VNDB link':'Anime or manga title':{vndb:'Title, v17, or a VNDB link',vnch:'Name, c1874, or a VNDB link',alch:'Name'}[v]||'Title';openD('d-add');(v==='custom'?$('c-title'):$('a-q')).focus();if(v!=='custom')search()}
+async function search(){
+  const q=$('a-q').value.trim(),tok=++at,all=bySrc(),src=all?addSrc==='vnch'?'vndb':'both':addSrc;if(!q){$('hits').replaceChildren();$('a-msg').textContent='';return}
+  $('a-msg').className='';$('a-msg').textContent='Searching…';
+  try{
+    let r;
+    if(src==='vndb'){const m=q.match(/(?:^|vndb\.org\/)(v\d+)\b/i);r=(await req(VAPI+'vn',{filters:m?['id','=',m[1].toLowerCase()]:['search','=',q],fields:VF.join(),sort:m?'id':'searchrank',results:25})).results.map(v=>vn(v))}
+    else if(src==='vnch'){const m=q.match(/(?:^|vndb\.org\/)(c\d+)\b/i);r=(await req(VAPI+'character',{filters:m?['id','=',m[1].toLowerCase()]:['search','=',q],fields:CF,sort:m?'id':'searchrank',results:25})).results.map(vch)}
+    else if(src==='alch')r=(await ANI(`query($q:String){Page(perPage:25){characters(search:$q,sort:SEARCH_MATCH){${AC}}}}`,{q})).Page.characters.map(ach);
+    else if(src==='both')r=(await ANI(`query($q:String){Page(perPage:25){media(search:$q,sort:SEARCH_MATCH){type format ${AF}}}}`,{q})).Page.media.map(m=>({...ani(m,m.type),fmt:(m.format||m.type).replace(/_/g,' ').replace(/^(?!TV|OVA|ONA)(.)(.*)$/,(_,a,b)=>a+b.toLowerCase())}));
+    else r=(await ANI(`query($q:String){Page(perPage:25){media(search:$q,type:${src},sort:SEARCH_MATCH){${AF}}}}`,{q})).Page.media.map(m=>ani(m,src));
+    if(tok!==at)return;$('a-msg').textContent=r.length?'':'No matches. Try the original spelling, or add it under Custom.';
+    $('hits').replaceChildren(...r.map(it=>{const b=h('button',{class:'hit'+(blurred(it)?' blur':'')},h('i',{},it.img?h('img',{src:it.img,alt:'',loading:'lazy',referrerPolicy:'no-referrer',style:it.ch?'object-position:50% 0':null}):null),h('span',{},name(it),h('small',{textContent:[it.fmt,it.from,it.date?.slice(0,4),it.alt!==name(it)&&it.alt].filter(Boolean).join(' · ')})));
+      const st=h('small');b.append(st);if(all){st.textContent='Add all';b.addEventListener('click',()=>addCast(it,b,st));return b}const mark=()=>{b.disabled=!MEME()&&!!list.items[it.id];st.textContent=b.disabled?'Added':'Add'};mark();b.addEventListener('click',()=>{addOne(it);mark()});return b}));
+  }catch(e){if(tok===at){$('a-msg').className='err';$('a-msg').textContent=msgOf(e);$('hits').replaceChildren()}}
+}
+async function addCast(src,b,st){
+  const m=mode;b.disabled=true;st.textContent='Loading…';$('a-msg').textContent='';
+  try{
+    const{items,hid}=await(src.id[0]==='v'?vnCast(src):aniCast(src));if(m!==mode)return;
+    const note=hid?` ${plural(hid,'spoiler character')} left out.`:'';
+    if(!items.length){$('a-msg').textContent=`No characters listed for ${name(src)}.${note}`;return}
+    const n=addItems(items);if($('d-add').open)$('d-add').close();
+    toast((n?`Added ${plural(n,'character')} from ${name(src)}.`:`Every character from ${name(src)} is already here.`)+note,n>0);
+  }catch(e){$('a-msg').className='err';$('a-msg').textContent=msgOf(e)}finally{b.disabled=false;st.textContent='Add all'}
+}
+$('a-src').addEventListener('change',e=>{S.bysrc=e.target.checked;saveS();openAdd()});
+$('a-sp').addEventListener('change',e=>{S.spoil=e.target.checked;saveS()});
+$('a-q').addEventListener('input',()=>{clearTimeout(atm);atm=setTimeout(search,350)});
+onTab($('adds'),openAdd);$('b-add').addEventListener('click',()=>openAdd(undefined,null));
+const custom=(title,url)=>{let x=5381;for(const c of url||title)x=(x*33^c.codePointAt(0))>>>0;return{id:'c-'+x.toString(36),title,alt:null,url:url||null,img:null,sexual:0,violence:0,date:null,vote:null}};
+$('a-custom').addEventListener('submit',async e=>{
+  e.preventDefault();const t=$('c-title').value.trim(),u=$('c-url').value.trim();if(!t)return;
+  const it=(/^https?:/i.test(u)&&fromUrl(u,t))||custom(t,/^https?:/i.test(u)?u:'');const f=$('c-file').files[0];
+  if(f)try{const b=await createImageBitmap(f),k=Math.min(1,(GRID()?480:256)/b.width),c=h('canvas',{width:b.width*k|0,height:b.height*k|0});c.getContext('2d').drawImage(b,0,0,c.width,c.height);it.img=c.toDataURL('image/jpeg',.82)}catch{toast("That image couldn't be read, so the card has only a title.")}
+  const n=addOne(it);e.target.reset();$('c-title').focus();if(n)toast(`Added ${t}.`);else toast(`${t} was already here.`);
+});
+
+/* ---------- markdown ---------- */
+const esc=s=>s.replace(/([\\\[\]*_`<>])/g,'\\$1'),unesc=s=>s.replace(/\\([\\\[\]*_`<>()#.!-])/g,'$1');
+const UN='Unranked';
+function toMd(){
+  const L=[];if(list.title)L.push('# '+esc(list.title),'');
+  const ent=i=>{const it=list.items[i];const u=it.url?.replace(/\(/g,'%28').replace(/\)/g,'%29').replace(/ /g,'%20');return(u?`[${esc(name(it))}](${u})`:esc(name(it)))+(S.mfrom&&it.from?` (${esc(S.compact&&!GRID()?it.from.replace(/, /g,' '):it.from)})`:'')+(S.mvote&&it.vote?` — ${it.vote/10}`:'')};
+  if(GRID())return gridMd(L,ent);
+  const sec=(n,ids)=>S.compact?L.push(`**${esc(n)}**: ${ids.map(ent).join(', ')}`,''):L.push(`## ${esc(n)}`,'',...ids.map(i=>'- '+ent(i)),'');
+  for(const t of list.tiers)sec(t.name||'–',t.ids);if(S.mbench&&list.bench.length)sec(UN,list.bench);
+  return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+}
+function gridMd(L,ent){
+  if(MEME()){
+    const pick=t=>t.ids[0]?ent(t.ids[0]):'–',cell=x=>x.replace(/\|/g,'\\|');
+    if(S.gtable)L.push('| Category | Pick |','| --- | --- |',...list.tiers.map(t=>`| ${cell(esc(t.name||'–'))} | ${cell(pick(t))} |`));else L.push(...list.tiers.map(t=>`- **${esc(t.name||'–')}:** ${pick(t)}`));
+    if(S.mbench&&list.bench.length)L.push('','## Library','',...list.bench.map(i=>'- '+ent(i)));
+    return L.join('\n').trim()+'\n';
+  }
+  const T=list.tiers,n=list.size,cell=t=>t.ids[0]?ent(t.ids[0]).replace(/\|/g,'\\|'):' ';
+  if(S.gtable)for(let y=0;y<n;y++){L.push('| '+T.slice(y*n,y*n+n).map(cell).join(' | ')+' |');if(!y)L.push('|'+' --- |'.repeat(n))}
+  else T.forEach((t,i)=>{if(t.ids[0])L.push(`${i+1}. ${ent(t.ids[0])}`)});
+  if(S.mbench&&list.bench.length)L.push('','## Not placed','',...list.bench.map(i=>'- '+ent(i)));
+  return L.join('\n').trim()+'\n';
+}
+function fromUrl(u,title){let m;
+  if(m=u.match(/vndb\.org\/(c\d+)/i))return{...custom(title,''),id:m[1].toLowerCase(),url:'https://vndb.org/'+m[1].toLowerCase(),k:'vch',ch:true};
+  if(m=u.match(/anilist\.co\/character\/(\d+)/i))return{...custom(title,''),id:'al-ch-'+m[1],url:'https://anilist.co/character/'+m[1],k:'ach',ch:true,n:+m[1]};
+  if(m=u.match(/vndb\.org\/(v\d+)/i))return{...custom(title,''),id:m[1].toLowerCase(),url:'https://vndb.org/'+m[1].toLowerCase(),k:'vn'};
+  if(m=u.match(/anilist\.co\/(anime|manga)\/(\d+)/i))return{...custom(title,''),id:`al-${m[1].toLowerCase()}-${m[2]}`,url:`https://anilist.co/${m[1].toLowerCase()}/${m[2]}`,k:'al',type:m[1].toUpperCase(),n:+m[2]};
+  if(m=u.match(/myanimelist\.net\/(anime|manga)\/(\d+)/i))return{...custom(title,''),id:`mal-${m[1].toLowerCase()}-${m[2]}`,url:`https://myanimelist.net/${m[1].toLowerCase()}/${m[2]}`,k:'mal',type:m[1].toUpperCase(),n:+m[2]};
+}
+const LINK=/(!?)\[((?:\\.|[^\]\\])*)\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"]*")?\s*\)|(https?:\/\/[^\s<>)\]|]+)/g;
+function readEntries(s,split,plain){
+  const out=[],add=it=>out.push(it);
+    const links=[];const rest=s.replace(LINK,(m,bang,t,u,bare)=>{if(bang)return'';links.push([unesc(t||bare||''),u||bare]);return`\u0001${links.length-1}\u0001`});
+    for(let part of split?rest.split(/,\s+(?=\S)/):[rest]){
+      const v=part.match(/\s[—–-]\s*(10|\d(?:\.\d+)?)\s*$/),vote=v?Math.round(v[1]*10):null;let hit=false;
+      for(const m of part.matchAll(/\u0001(\d+)\u0001/g)){hit=true;const[t,u]=links[m[1]];const it=fromUrl(u,t)||(/^https?:/i.test(u)?custom(t,u):custom(t,''));it.vote=vote;add(it)}
+      if(!hit&&plain){const t=unesc((v?part.slice(0,v.index):part).replace(/^\s*\[[ x]\]\s*/i,'').trim());if(t)add({...custom(t,''),vote})}
+    }
+  return out}
+/* meme text: bold labels, a two-column table, or headings with one entry each */
+function parseMeme(src){
+  const all=src.replace(/\r/g,'').split('\n'),c=all.findIndex(l=>/^#+\s*(library|not placed|unranked)\b/i.test(l)),lines=c<0?all:all.slice(0,c),pool=(c<0?[]:all.slice(c+1)).flatMap(l=>readEntries(l.replace(/^\s*[-*+]\s+/,''),false,true));
+  const boxes=[],title=lines.map(l=>l.match(/^#\s+(.+)/)?.[1]).find(Boolean),one=t=>/^\s*[–—-]?\s*$/.test(t)?null:readEntries(t.trim(),false,true)[0]||null,lab=t=>unesc(t.replace(/\*\*/g,'').trim()).replace(/:$/,'').trim();
+  for(const l of lines){let m;
+    if(m=l.match(/^\s*(?:[-*+]\s+|\d+[.)]\s+)?\*\*((?:\\.|[^*\\])+)\*\*\s*:?\s*(.*)$/))boxes.push([lab(m[1]),one(m[2])]);
+    else if(m=l.match(/^\s*\|(.+)\|\s*$/)){const x=m[1].split(/(?<!\\)\|/).map(v=>v.replace(/\\\|/g,'|'));if(x.length===2&&!/^\s*:?-{2,}/.test(x[0])&&!/^\s*category\s*$/i.test(x[0]))boxes.push([lab(x[0]),one(x[1])])}}
+  if(!boxes.length)for(const x of parseMd(lines.join('\n')).secs){boxes.push([x.name,x.items[0]||null]);pool.push(...x.items.slice(1))}
+  return{title:title?unesc(title.trim()):null,boxes,pool};
+}
+/* grid text: a numbered list or table keeps positions; anything else fills squares in order */
+function parseGrid(src){
+  const all=src.replace(/\r/g,'').split('\n'),cutAt=all.findIndex(l=>/^#+\s*(not placed|unranked|library)\b/i.test(l)),lines=cutAt<0?all:all.slice(0,cutAt),rest=cutAt<0?[]:all.slice(cutAt+1);
+  const title=lines.map(l=>l.match(/^#\s+(.+)/)?.[1]).find(Boolean),pos=[],pool=rest.flatMap(l=>readEntries(l.replace(/^\s*[-*+]\s+/,''),false,true));
+  const tab=lines.filter(l=>/^\s*\|.*\|\s*$/.test(l)&&!/^[\s|:-]+$/.test(l.replace(/\|\s+(?=\|)/g,'|'))||/^\s*\|[\s|]*\|\s*$/.test(l)),nums=lines.map(l=>l.match(/^\s*(\d+)[.)]\s+(.*)$/)).filter(Boolean);let size=0;
+  if(tab.length){const rows=tab.map(l=>l.trim().slice(1,-1).split(/(?<!\\)\|/));size=Math.max(rows.length,...rows.map(x=>x.length));rows.forEach((row,y)=>row.forEach((c,x)=>{const e=readEntries(c.replace(/\\\|/g,'|').trim(),false,true)[0];if(e)pos[y*size+x]=e}))}
+  else if(nums.length)for(const[,n,t]of nums){const e=readEntries(t,false,true)[0];if(e){let i=n-1;if(i<0||i>24||pos[i])i=pos.length;pos[i]=e}}
+  else parseMd(lines.join('\n')).secs.flatMap(x=>x.items).forEach((e,i)=>pos[i]=e);
+  return{title:title?unesc(title.trim()):null,pos,pool,size};
+}
+function parseMd(src){
+  const lines=src.replace(/\r/g,'').split('\n'),lv=lines.map(l=>l.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/)),deep=lv.some(m=>m&&m[1].length>1),bold=lines.some(l=>/^\s*(?:[-*+]\s+)?\*\*.+?\*\*\s*:?/.test(l));
+  const secs=[];let title=null,cur=null;
+  const clean=s=>unesc(s.replace(/\*\*|__/g,'').trim()).replace(/\s*\(\d+\)\s*:?$/,'').replace(/:$/,'').trim();
+  const start=n=>{n=clean(n)||'–';cur=secs.find(s=>s.name.toLowerCase()===n.toLowerCase());if(!cur)secs.push(cur={name:n,items:[]})};
+  const read=(s,split,plain)=>readEntries(s,split,plain).forEach(it=>add(it));
+  const add=it=>{if(!cur)start(UN);if(it.title)cur.items.push(it)};
+  lines.forEach((l,i)=>{
+    const H=lv[i];let m;
+    if(H){if(H[1].length===1&&(deep||(bold&&title===null)))title??=unesc(H[2]);else start(H[2]);return}
+    if(m=l.match(/^\s*\|(.+)\|\s*$/)){const c=m[1].split(/(?<!\\)\|/);if(c.length>1&&/\]\(|https?:/.test(l)){start(c[0]);read(c.slice(1).join(' , '),true,false)}return}
+    if(m=l.match(/^\s*(?:[-*+]\s+)?\*\*((?:\\.|[^*])+)\*\*\s*(?:\(\d+\))?\s*:?\s*(.*)$/)){if(m[1].includes(']('))read(l,false,false);else{start(m[1]);read(m[2],true,true)}return}
+    if(m=l.match(/^\s*(?:[-*+]|\d+[.)])\s+(.*)$/))read(m[1],false,true);else read(l,false,false);
+  });
+  return{title,secs};
+}
+const known=id=>list.items[id]||(MEME()?Object.values(list.items).find(x=>bid(x.id)===id):undefined);
+async function importMd(replace){
+  const B=MEME()?parseMeme($('mi-text').value):null,G=B?{title:B.title,pos:B.boxes.map(b=>b[1]),pool:B.pool}:GRID()?parseGrid($('mi-text').value):null,{title,secs}=G?{title:G.title,secs:[]}:parseMd($('mi-text').value),all=G?[...G.pos.filter(Boolean),...G.pool]:secs.flatMap(s=>s.items),M=$('mi-msg');M.className='';
+  if(!all.length){M.className='err';M.textContent='No links or bullet items found in that text.';return}
+  $('mi-rep').disabled=$('mi-mrg').disabled=true;M.textContent=`Looking up ${plural(all.length,'entry')}…`;
+  const meta=new Map();let warn='';
+  const need=k=>[...new Map(all.filter(i=>i.k===k&&!known(i.id)?.img).map(i=>[i.id,i])).values()];
+  try{
+    for(const v of await vnByIds(need('vn').map(i=>i.id)))meta.set(v.id,v);
+    for(const c of await vchByIds(need('vch').map(i=>i.id)))meta.set(c.id,c);
+    for(const c of await achByIds(need('ach').map(i=>i.n)))meta.set(c.id,c);
+    for(const k of['al','mal'])for(const type of['ANIME','MANGA']){const n=need(k).filter(i=>i.type===type);const r=n.length?await aniByIds(n.map(i=>i.n),type,k==='mal'):new Map();for(const i of n){const m=r.get(i.n);if(m)meta.set(i.id,k==='al'?ani(m,type):malItem(i.n,type,null,m))}}
+  }catch(e){warn=' Some covers are missing: '+msgOf(e)}
+  $('mi-rep').disabled=$('mi-mrg').disabled=false;M.textContent='';
+  const seen=new Set();
+  if(B)commit(l=>{
+    const old={...l.items},full=it=>{const{k,type,n,...base}=it,m=meta.get(it.id)||old[it.id]||Object.values(old).find(x=>bid(x.id)===it.id)||base;seen.add(it.id);return{...m,id:it.id,vote:it.vote||m.vote||null}};
+    const lib=it=>{const x=full(it);if(!l.bench.includes(x.id)){l.items[x.id]=x;l.bench.push(x.id)}};
+    if(replace){l.tiers=B.boxes.map(([n])=>boxOf(n));l.bench=[];if(title)l.title=title;B.boxes.forEach(([,it],i)=>{if(it)l.tiers[i].ids=[inst(l,full(it))]})}
+    else for(const[n,it]of B.boxes){if(!it)continue;const t=l.tiers.find(t=>!t.ids.length&&t.name.toLowerCase()===n.toLowerCase());if(t)t.ids=[inst(l,full(it))];else lib(it)}
+    B.pool.forEach(lib);if(!l.tiers.length)l.tiers=blankMeme().tiers;
+  });else if(G){commit(l=>{
+    const keep=it=>{if(!it||seen.has(it.id))return null;seen.add(it.id);const{k,type,n,...base}=it,m=meta.get(it.id)||l.items[it.id]||base;l.items[it.id]={...m,vote:it.vote||m.vote||null};return it.id};
+    if(replace){
+      const n=G.size&&G.size<=5&&G.size>1?G.size:Math.min(5,Math.max(l.size,Math.ceil(Math.sqrt(G.pos.length))));
+      l.size=n;l.tiers=cellsOf(n);l.bench=[];if(title)l.title=title;
+      G.pos.forEach((it,i)=>{const id=keep(it);if(id)(l.tiers[i]?.ids||l.bench).push(id)});for(const it of G.pool){const id=keep(it);if(id)l.bench.push(id)}
+    }else for(const it of all){if(where(it.id)){seen.add(it.id);continue}const id=keep(it);if(id)(l.tiers.find(t=>!t.ids.length)?.ids||l.bench).push(id)}
+  })}else commit(l=>{
+    const old=l.tiers;const items={...l.items};
+    const make=(name,i)=>({id:uid(),name,color:old.find(t=>t.name.toLowerCase()===name.toLowerCase())?.color||COLORS[i%COLORS.length],key:'',ids:[]});
+    if(replace){l.tiers=[];l.bench=[];if(title)l.title=title}
+    for(const s of secs){
+      const bench=/^(unranked|bench)$/i.test(s.name);let t=bench?null:l.tiers.find(t=>t.name.toLowerCase()===s.name.toLowerCase());
+      if(!bench&&!t)l.tiers.push(t=make(s.name,l.tiers.length));
+      const ids=[];for(const it of s.items){if(seen.has(it.id))continue;seen.add(it.id);ids.push(it.id);const{k,type,n,...base}=it;const m=meta.get(it.id)||items[it.id]||base;l.items[it.id]={...m,vote:it.vote||m.vote||null}}
+      detach(l,ids);(bench?l.bench:l.tiers.find(x=>x.id===t.id).ids).push(...ids);
+    }
+    if(!l.tiers.length)l.tiers=blank().tiers;
+  });
+  sel.clear();render();$('d-md').close();toast(`Imported ${plural(seen.size,'entry')}.${warn}`,true);
+}
+function mdTab(v){tabs($('mds'),v);$('md-out').hidden=v!=='out';$('md-in').hidden=v!=='in'}
+function mdLabels(){const g=GRID();$('mo-compactl').textContent=g?'As a table':'One line per tier';$('mo-compact').checked=g?S.gtable:S.compact;$('mo-benchl').textContent=MEME()?'Include library':g?'Include not placed':'Include unranked';
+  $('mi-rep').textContent=MEME()?'Replace current meme':g?'Replace current grid':'Replace current list';$('mi-mrg').textContent=MEME()?'Fill matching empty boxes':g?'Add to empty squares':'Merge into current list';$('mi-text').placeholder=MEME()?'- **First VN:** [Katawa Shoujo](https://vndb.org/v945)':g?'1. [Kurugaya Yuiko](https://vndb.org/c1874)':'## S\n- [Ever17](https://vndb.org/v17)';
+  $('mi-help').textContent=(MEME()?'Bold labels, table rows or headings become boxes.':g?'List numbers become square positions, and a table keeps its layout.':'Headings become tiers.')+' VNDB, AniList and MAL links become cards, characters included. Links to other sites and plain bullets become text cards.'}
+function drawMd(){mdLabels();const t=toMd();$('mo-text').value=t;$('mo-len').textContent=`${t.length.toLocaleString('en')} characters`+(t.length>2000?'. Over the 2,000 limit of a normal Discord message.':'.')}
+$('b-md').addEventListener('click',()=>{mdTab('out');drawMd();openD('d-md')});onTab($('mds'),mdTab);
+for(const[i,k]of[['mo-compact','compact'],['mo-vote','mvote'],['mo-bench','mbench'],['mo-from','mfrom']]){$(i).checked=S[k];$(i).addEventListener('change',e=>{S[k==='compact'&&GRID()?'gtable':k]=e.target.checked;saveS();drawMd()})}
+async function copyMd(host){
+  const t=toMd();let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch{const a=h('textarea',{value:t,readOnly:true,style:'position:fixed;top:0;height:40px;opacity:0'});host.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  toast(ok?'Copied Markdown.':"This browser won't copy text here. Use Download .md under Markdown instead.");
+}
+$('mo-copy').addEventListener('click',()=>copyMd($('d-md')));$('s-md').addEventListener('click',()=>copyMd($('d-img')));
+const slug=()=>(list.title||(MEME()?'vn meme':GRID()?'3x3':'tier list')).replace(/×/g,'x').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').toLowerCase()||'tier-list';
+const save=(blob,n)=>{const u=URL.createObjectURL(blob);const a=h('a',{href:u,download:n});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)};
+$('mo-save').addEventListener('click',()=>save(new Blob([$('mo-text').value],{type:'text/markdown'}),slug()+'.md'));
+$('mi-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('mi-text').value=await f.text()});
+$('mi-rep').addEventListener('click',()=>importMd(true));$('mi-mrg').addEventListener('click',()=>importMd(false));
+
+/* ---------- screenshot: drawn from the data at a fixed width, not from the page ---------- */
+const pics=new Map();
+const getPic=u=>new Promise((ok,no)=>{const i=new Image();if(!u.startsWith('data:')){i.crossOrigin='anonymous';i.referrerPolicy='no-referrer'}const t=setTimeout(()=>{i.src='';no()},20000);i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);no()};i.src=u});
+async function pic(u){
+  if(pics.has(u))return pics.get(u);
+  const prox=S.proxy.trim()&&!u.startsWith('data:')?S.proxy.trim().replace('{url}',()=>u.replace(/^https?:\/\//,'')).replace('{enc}',()=>encodeURIComponent(u)):null;
+  for(const x of[/^https:\/\/[^/]*vndb\.org\//.test(u)?null:u,prox]){if(!x)continue;try{const i=await getPic(x);pics.set(u,i);return i}catch{}}
+  return null;
+}
+function wrap(c,text,w,max){const out=[];let l='';for(const tok of text.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+|\s+/g)||[]){
+  if(c.measureText(l+tok).width<=w){l+=tok;continue}if(l.trim())out.push(l.trim());l='';for(const ch of tok.trim()){if(c.measureText(l+ch).width>w){out.push(l);l=''}l+=ch}}
+  if(l.trim())out.push(l.trim());if(out.length>max){out.length=max;out[max-1]=out[max-1].slice(0,-1)+'…'}return out}
+/* one cover: cropped, blurred if sensitive, or its title when there is no picture */
+function paint(x,p,it,px,py,cw,ch,font){
+  if(p){const sw=p.naturalWidth,sh=p.naturalHeight,r=ch/cw,c=cropOf(it);let vw=sw,vh=sw*r;if(vh>sh){vh=sh;vw=sh/r}vw/=c.z;vh/=c.z;const sx=(sw-vw)*c.x,sy=(sh-vh)*c.y;
+    if(blurred(it)){const t=h('canvas',{width:9,height:Math.max(3,Math.round(9*r))}),tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.fillStyle='#fff';tx.fillRect(0,0,99,99);tx.drawImage(p,sx,sy,vw,vh,0,0,t.width,t.height);x.drawImage(t,.5,.5,t.width-1,t.height-1,px,py,cw,ch)}
+    else x.drawImage(p,sx,sy,vw,vh,px,py,cw,ch);return}
+  const g=GRID();x.fillStyle=g?'#fff':'#2a2a2a';x.fillRect(px,py,cw,ch);x.fillStyle=g?'#111':'#fff';x.textAlign='center';x.textBaseline='middle';const fs=Math.max(9,Math.min(g?34:14,cw/(g?10:7)));x.font=`${fs}px ${font}`;const w=wrap(x,name(it),cw-8,Math.floor((ch-6)/(fs*1.2)));w.forEach((l,j)=>x.fillText(l,px+cw/2,py+ch/2+(j-(w.length-1)/2)*fs*1.2));
+}
+function drawMeme(got){
+  const l=list,n=l.cols,W=1600,gap=7,pad=22,m=10,font='Arial,Helvetica,"Noto Sans JP",sans-serif',c=h('canvas'),x=c.getContext('2d');
+  const bw=(W-2*pad-(n-1)*gap)/n,cw=bw-2*m,ch=Math.round(cw*l.shape),fs=Math.min(34,Math.max(17,bw*.108)),ns=fs*.72;
+  x.font=`bold ${fs}px ${font}`;const labs=l.tiers.map(t=>wrap(x,t.name,bw-10,3)),lh=Math.max(...labs.map(a=>a.length),1)*fs*1.15+16;
+  x.font=`${ns}px ${font}`;const nms=l.tiers.map(t=>l.names&&t.ids[0]?wrap(x,name(l.items[t.ids[0]]),bw-12,2):[]),nl=Math.max(...nms.map(a=>a.length)),nh=nl?nl*ns*1.2+10:0;
+  const T=S.mtitle&&l.title?l.title.toUpperCase():'';let ts=92;x.font=`bold ${ts}px ${font}`;const tw=x.measureText(T).width;if(tw>W-80)ts=Math.max(44,ts*(W-80)/tw);x.font=`bold ${ts}px ${font}`;const tl=T?wrap(x,T,W-60,3):[],top=tl.length?tl.length*ts*1.1+56:pad;
+  const bh=m+ch+lh+nh,rows=Math.ceil(l.tiers.length/n),H=Math.round(top+rows*bh+(rows-1)*gap+pad),k=Math.min(1.5,Math.sqrt(16e6/(W*H)));
+  c.width=Math.round(W*k);c.height=Math.round(H*k);x.scale(k,k);x.imageSmoothingQuality='high';x.fillStyle='#f0f1f3';x.fillRect(0,0,W,H);
+  const mid=()=>{x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle'};mid();x.font=`bold ${ts}px ${font}`;tl.forEach((s,i)=>x.fillText(s,W/2,32+ts*.55+i*ts*1.1));
+  l.tiers.forEach((t,i)=>{const bx=pad+(i%n)*(bw+gap),by=top+Math.floor(i/n)*(bh+gap),id=t.ids[0];
+    if(l.lines){x.strokeStyle='#000';x.lineWidth=3;x.strokeRect(bx+1.5,by+1.5,bw-3,bh-3)}
+    if(id){const it=l.items[id],p=got.get(id);let a=bx+m,b=by+m,w=cw,q=ch;if(p&&fits(it)){const f=Math.min(cw/p.naturalWidth,ch/p.naturalHeight);w=p.naturalWidth*f;q=p.naturalHeight*f;a+=(cw-w)/2;b+=(ch-q)/2}
+      x.save();x.beginPath();x.rect(a,b,w,q);x.clip();paint(x,p,it,a,b,w,q,font);x.restore()}
+    mid();x.font=`bold ${fs}px ${font}`;const L=labs[i];L.forEach((s,j)=>x.fillText(s,bx+bw/2,by+m+ch+lh/2+(j-(L.length-1)/2)*fs*1.15));
+    x.font=`${ns}px ${font}`;nms[i].forEach((s,j)=>x.fillText(s,bx+bw/2,by+m+ch+lh+ns*.5+j*ns*1.2))});
+  return c;
+}
+function drawGrid(got){
+  const l=list,n=l.size,W=1200,gap=12,pad=7,font='Arial,Helvetica,"Noto Sans JP",sans-serif',c=h('canvas'),x=c.getContext('2d');
+  const cw=(W-2*pad-(n-1)*gap)/n,ch=Math.round(cw*l.shape),fs=n<4?24:n<5?20:17,two=l.names&&(x.font=`${fs}px ${font}`,l.tiers.some(t=>t.ids[0]&&wrap(x,name(l.items[t.ids[0]]),cw-8,2).length>1)),nh=l.names?Math.round(fs*(two?2.5:1.25)+12):0;
+  x.font=`bold 38px ${font}`;const tl=S.gtitle&&l.title?wrap(x,l.title,W-60,3):[],top=tl.length?tl.length*46+26:0,H=Math.round(top+2*pad+n*(ch+nh)+(n-1)*gap),k=Math.min(2,Math.sqrt(16e6/(W*H)));
+  c.width=Math.round(W*k);c.height=Math.round(H*k);x.scale(k,k);x.imageSmoothingQuality='high';x.fillStyle=l.bg;x.fillRect(0,0,W,H);
+  const ink=inkOn(l.bg);x.textAlign='center';x.textBaseline='middle';x.fillStyle=ink;x.font=`bold 38px ${font}`;tl.forEach((s,i)=>x.fillText(s,W/2,38+i*46));
+  l.tiers.forEach((t,i)=>{const px=pad+(i%n)*(cw+gap),py=top+pad+Math.floor(i/n)*(ch+nh+gap),id=t.ids[0];x.fillStyle='#fff';x.fillRect(px,py,cw,ch);if(!id)return;
+    x.save();x.beginPath();x.rect(px,py,cw,ch);x.clip();paint(x,got.get(id),l.items[id],px,py,cw,ch,font);x.restore();
+    if(nh){x.fillStyle=ink;x.font=`${fs}px ${font}`;x.textAlign='center';x.textBaseline='middle';const w=wrap(x,name(l.items[id]),cw-8,2);w.forEach((s,j)=>x.fillText(s,px+cw/2,py+ch+8+fs*.6+j*fs*1.25))}});
+  return c;
+}
+function drawTiers(tiers,got){
+  const W=1200,B=2,n=S.cols,cw=Math.floor((W-2*B-104)/n),ch=Math.round(cw*S.shape),lab=W-2*B-cw*n,font='Arial,Helvetica,"Noto Sans JP",sans-serif';
+  const c=h('canvas'),x=c.getContext('2d');
+  x.font=`20px ${font}`;const labs=tiers.map(t=>wrap(x,t.name,lab-14,6));
+  const hs=tiers.map((t,i)=>Math.max(Math.ceil(t.ids.length/n)*ch,ch,labs[i].length*24+(S.scount?22:0)+12));
+  x.font=`bold 32px ${font}`;const tl=S.stitle&&list.title?wrap(x,list.title,W-48,3):[],top=tl.length?tl.length*40+28:0;
+  const H=top+B*2+hs.reduce((a,b)=>a+b+B,-B),k=Math.min(2,Math.sqrt(16e6/(W*H)),16000/H);
+  c.width=Math.round(W*k);c.height=Math.round(H*k);x.scale(k,k);x.imageSmoothingQuality='high';
+  x.fillStyle='#000';x.fillRect(0,0,W,H);if(top){x.fillStyle='#0d0d0d';x.fillRect(0,0,W,top);x.fillStyle='#fff';x.font=`bold 32px ${font}`;x.textAlign='center';x.textBaseline='middle';tl.forEach((l,i)=>x.fillText(l,W/2,34+i*40))}
+  let y=top+B;
+  tiers.forEach((t,ti)=>{
+    const hh=hs[ti];x.fillStyle='#1a1a17';x.fillRect(B,y,W-2*B,hh);x.fillStyle=t.color;x.fillRect(B,y,lab,hh);
+    x.fillStyle=inkOn(t.color);x.textAlign='center';x.textBaseline='middle';x.font=`20px ${font}`;
+    const ls=labs[ti],bh=ls.length*24+(S.scount?20:0);let ly=y+(hh-bh)/2+12;for(const l of ls){x.fillText(l,B+lab/2,ly);ly+=24}
+    if(S.scount){x.globalAlpha=.65;x.font=`15px ${font}`;x.fillText(t.ids.length,B+lab/2,ly-2);x.globalAlpha=1}
+    t.ids.forEach((id,i)=>{
+      const it=list.items[id],p=got.get(id),px=B+lab+(i%n)*cw,py=y+Math.floor(i/n)*ch;
+      paint(x,p,it,px,py,cw,ch,font);
+    });y+=hh+B;
+  });
+  return c;
+}
+let shotTok=0,shotBlob=null;
+async function shoot(){
+  const tok=++shotTok;shotBlob=null;for(const b of['s-save','s-copy','s-share'])$(b).disabled=true;
+  const M=$('s-msg');M.className='';M.textContent='Loading covers…';
+  const tiers=list.tiers.filter(t=>S.sempty||t.ids.length),ids=tiers.flatMap(t=>t.ids).filter(i=>list.items[i].img),g=GRID();
+  let done=0,missing=0;const got=new Map(),work=[...ids];
+  await Promise.all(Array.from({length:8},async()=>{while(work.length&&tok===shotTok){const i=work.shift(),it=list.items[i],p=(g&&fullOf(it)!==it.img&&await pic(fullOf(it)))||await pic(it.img);if(p)got.set(i,p);else missing++;done++;if(tok===shotTok)M.textContent=`Loading covers… ${done} of ${ids.length}`}}));
+  if(tok!==shotTok)return;
+  const c=MEME()?drawMeme(got):g?drawGrid(got):drawTiers(tiers,got);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(tok!==shotTok)return;
+  if(!blob){M.className='err';M.textContent='This browser ran out of memory for the image. Try more covers per row.';return}
+  shotBlob=blob;if($('shot').src)URL.revokeObjectURL($('shot').src);$('shot').src=URL.createObjectURL(blob);$('shot').hidden=false;
+  M.className=missing?'err':'';M.textContent=missing?`${plural(missing,'cover')} couldn't be loaded, so ${missing===1?'it shows its title':'they show their titles'}. The image proxy can be changed in Settings.`:'';
+  $('s-save').disabled=$('s-copy').disabled=$('s-share').disabled=false;
+}
+const shotFile=()=>new File([shotBlob],slug()+'.png',{type:'image/png'});
+$('b-img').addEventListener('click',()=>{const g=GRID();$('s-colw').hidden=$('s-countw').hidden=$('s-emptyw').hidden=g;$('s-title').checked=MEME()?S.mtitle:g?S.gtitle:S.stitle;$('shot').alt=g?'Grid screenshot preview':'Tier list screenshot preview';$('shot').hidden=true;openD('d-img');shoot()});
+$('d-img').addEventListener('close',()=>shotTok++);
+$('s-save').addEventListener('click',()=>save(shotBlob,slug()+'.png'));
+$('s-copy').addEventListener('click',async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':shotBlob})]);toast('Copied image.')}catch{toast("This browser won't copy images here. Use Download instead.")}});
+$('s-share').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}));
+$('s-share').addEventListener('click',()=>navigator.share({files:[shotFile()],title:list.title}).catch(()=>{}));
+let ct;$('s-cols').value=S.cols;$('s-colv').textContent=S.cols;
+$('s-cols').addEventListener('input',e=>{S.cols=+e.target.value;$('s-colv').textContent=S.cols;clearTimeout(ct);ct=setTimeout(()=>{saveS();shoot()},200)});
+for(const[i,k]of[['s-title','stitle'],['s-count','scount'],['s-empty','sempty']]){$(i).checked=S[k];$(i).addEventListener('change',e=>{S[k==='stitle'&&GRID()?MEME()?'mtitle':'gtitle':k]=e.target.checked;saveS();shoot()})}
+
+/* ---------- tier editor ---------- */
+let ET=null;
+const edT=fn=>commit(l=>fn(l.tiers.find(t=>t.id===ET),l));
+function openTier(id){ET=id;const m=MEME();$('t-h').textContent=m?'Edit box':'Edit tier';$('t-keyw').hidden=$('t-colw').hidden=m;
+  for(const[i,a,b]of[['t-up','Move tier up','Move earlier'],['t-down','Move tier down','Move later'],['t-above','Add tier above','Add box before'],['t-below','Add tier below','Add box after'],['t-clear','Move cards to unranked','Empty this box'],['t-del','Delete tier','Delete box']])$(i).textContent=m?b:a;
+  const t=list.tiers.find(t=>t.id===id);$('t-name').value=t.name;$('t-key').value=t.key||'';drawSw();mvS();openD('d-tier')}
+function drawSw(){const t=list.tiers.find(t=>t.id===ET);$('t-sw').replaceChildren(...COLORS.map(c=>{const b=h('button',{'aria-label':c,'aria-pressed':String(c===t.color),onclick:()=>{edT(t=>t.color=c);drawSw()}});b.style.background=c;return b}),h('input',{type:'color',value:t.color,'aria-label':'Custom color',onchange:e=>{edT(t=>t.color=e.target.value);drawSw()}}))}
+$('t-name').addEventListener('change',e=>edT(t=>t.name=e.target.value.trim()));
+$('t-key').addEventListener('change',e=>edT(t=>t.key=e.target.value.trim().toLowerCase()));
+const mvT=d=>{commit(l=>{const i=l.tiers.findIndex(t=>t.id===ET),j=i+d;if(j<0||j>=l.tiers.length)return;const[x]=l.tiers.splice(i,1);l.tiers.splice(j,0,x)});mvS()};
+const mvS=()=>{const i=list.tiers.findIndex(t=>t.id===ET);$('t-up').disabled=!i;$('t-down').disabled=i===list.tiers.length-1};
+$('t-up').addEventListener('click',()=>mvT(-1));$('t-down').addEventListener('click',()=>mvT(1));
+const newTier=l=>({id:uid(),name:'New',color:COLORS.find(c=>!l.tiers.some(t=>t.color===c))||COLORS[11],key:'',ids:[]});
+const insT=d=>{let n;commit(l=>{n=newTier(l);l.tiers.splice(l.tiers.findIndex(t=>t.id===ET)+d,0,n)});openTier(n.id);$('t-name').select()};
+$('t-above').addEventListener('click',()=>insT(0));$('t-below').addEventListener('click',()=>insT(1));
+$('t-clear').addEventListener('click',()=>{edT((t,l)=>release(l,[...t.ids]));$('d-tier').close()});
+$('t-del').addEventListener('click',()=>{if(list.tiers.length===1){toast(MEME()?'Keep at least one box.':'A list needs at least one tier.');return}edT((t,l)=>{release(l,[...t.ids]);l.tiers=l.tiers.filter(x=>x!==t)});$('d-tier').close();toast(MEME()?'Deleted box.':'Deleted tier. Its cards are in unranked.',true)});
+$('b-tier').addEventListener('click',()=>{let n;commit(l=>l.tiers.push(n=newTier(l)));openTier(n.id);$('t-name').select()});
+
+/* ---------- grid options and crop ---------- */
+onTab($('modes'),setMode);
+$('m-cols').addEventListener('change',e=>commit(l=>l.cols=+e.target.value));
+$('m-lines').addEventListener('change',e=>commit(l=>l.lines=!!e.target.value));
+$('m-fit').addEventListener('change',e=>commit(l=>l.fill=!!e.target.value));
+$('m-names').addEventListener('change',e=>commit(l=>l.names=e.target.checked));
+$('m-add').addEventListener('click',()=>{let n;commit(l=>l.tiers.push(n=boxOf('New box')));openTier(n.id);$('t-name').select()});
+/* picks stay in boxes whose label survives; the rest go back to the library */
+$('m-reset').addEventListener('click',()=>{commit(l=>{const T=BOXES.map(boxOf),left=[];for(const t of l.tiers)if(t.ids.length){const d=T.find(x=>x.name===t.name&&!x.ids.length);if(d)d.ids=t.ids;else left.push(...t.ids)}release(l,left);l.tiers=T;l.cols=6});toast('Restored the default boxes.',true)});
+$('g-size').addEventListener('change',e=>resizeGrid(+e.target.value));
+for(const k of['shape','bg'])$('g-'+k).addEventListener('change',e=>commit(l=>l[k]=e.target.value));
+$('g-names').addEventListener('change',e=>commit(l=>l.names=e.target.checked));
+let CR=null;const cropEl=$('crop'),cropImg=cropEl.querySelector('img');
+const drawCrop=()=>{setCrop(cropEl,CR.c);$('c-zoom').value=CR.c.z};
+function openCrop(id){const it=list.items[id];CR={id,c:{...cropOf(it)}};cropEl.style.aspectRatio='1/'+(GRID()?list.shape:S.shape);cropImg.onerror=()=>{if(cropImg.src!==it.img)cropImg.src=it.img};cropImg.src=fullOf(it);drawCrop();openD('d-crop')}
+function pan(dx,dy){CR.none=false;const w=cropEl.clientWidth,hh=cropEl.clientHeight,nw=cropImg.naturalWidth||1,nh=cropImg.naturalHeight||1,k=Math.max(w/nw,hh/nh)*CR.c.z,f=(v,d,s)=>s>1?Math.min(1,Math.max(0,v-d/s)):v;CR.c.x=f(CR.c.x,dx,nw*k-w);CR.c.y=f(CR.c.y,dy,nh*k-hh);drawCrop()}
+let cp=null;
+cropEl.addEventListener('pointerdown',e=>{cp=[e.clientX,e.clientY];cropEl.setPointerCapture(e.pointerId)});
+cropEl.addEventListener('pointermove',e=>{if(!cp)return;pan(e.clientX-cp[0],e.clientY-cp[1]);cp=[e.clientX,e.clientY]});
+for(const t of['pointerup','pointercancel'])cropEl.addEventListener(t,()=>cp=null);
+cropEl.addEventListener('wheel',e=>{e.preventDefault();CR.none=false;CR.c.z=Math.min(4,Math.max(1,CR.c.z*(e.deltaY<0?1.08:1/1.08)));drawCrop()},{passive:false});
+cropEl.addEventListener('keydown',e=>{const d={ArrowLeft:[12,0],ArrowRight:[-12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];if(d){e.preventDefault();pan(...d)}});
+$('c-zoom').addEventListener('input',e=>{CR.none=false;CR.c.z=+e.target.value;drawCrop()});
+$('c-reset').addEventListener('click',()=>{const{crop,...it}=list.items[CR.id];CR.c={...cropOf(it)};CR.none=true;drawCrop()});
+$('c-ok').addEventListener('click',()=>{commit(l=>{const{crop,...it}=l.items[CR.id];l.items[CR.id]=CR.none?it:{...it,crop:{...CR.c}}});$('d-crop').close()});
+
+/* ---------- place by score ---------- */
+function openScore(){
+  $('sc-mins').replaceChildren(...list.tiers.map((t,i)=>{const b=h('b',{textContent:t.name||'–'});b.style.background=t.color;b.style.color=inkOn(t.color);
+    return h('label',{},b,h('input',{type:'number',min:0,max:10,step:.1,inputMode:'decimal',value:minOf(t,i),'aria-label':`Minimum score for ${t.name}`,onchange:e=>{const v=parseFloat(e.target.value),k=Number.isFinite(v)?Math.min(10,Math.max(0,v)):null;commit(l=>{l.tiers.find(x=>x.id===t.id).min=k});e.target.value=minOf(list.tiers[i],i);scoreN()}}))}));
+  scoreN();openD('d-score');
+}
+function scoreN(){
+  const can=i=>list.items[i].vote&&tierFor(list.tiers,list.items[i].vote),b=list.bench.filter(can).length,a=b+list.tiers.flatMap(t=>t.ids).filter(can).length;
+  $('sc-un').textContent=`Place ${b} unranked`;$('sc-un').disabled=!b;$('sc-all').textContent=`Re-place all ${a} scored`;$('sc-all').disabled=!a;
+  $('sc-msg').textContent=a?'Set the lowest score (out of 10) for each tier.':'None of your entries fit: scores come from your VNDB, AniList or MAL import. Importing again adds scores without moving anything.';
+}
+$('b-score').addEventListener('click',openScore);
+for(const[i,all]of[['sc-un',false],['sc-all',true]])$(i).addEventListener('click',()=>{const n=placeByScore(all);$('d-score').close();toast(`Placed ${plural(n,'entry')} by score.`,true)});
+
+/* ---------- settings and the rest ---------- */
+for(const k of['size','shape','side','blur','reveal','count','orig','next','proxy']){
+  const e=$('o-'+k),b=e.type==='checkbox';b?e.checked=S[k]:e.value=S[k];
+  e.addEventListener('input',()=>{S[k]=b?e.checked:k==='size'?+e.value:e.value;$('v-size').textContent=S.size+' px';if(k==='proxy')pics.clear();saveS();render()});
+}
+$('v-size').textContent=S.size+' px';
+$('o-clear').addEventListener('click',()=>{commit(l=>{l.bench=[];l.tiers.forEach(t=>t.ids=[])});$('d-set').close();toast('Cleared all entries.',true)});
+$('b-set').addEventListener('click',()=>openD('d-set'));$('b-help').addEventListener('click',()=>openD('d-help'));
+$('b-undo').addEventListener('click',undo);$('b-redo').addEventListener('click',redo);
+$('title').addEventListener('change',e=>commit(l=>l.title=e.target.value.trim()));
+$('title').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('q').addEventListener('input',e=>{query=e.target.value;render()});
+$('sort').addEventListener('change',e=>{const v=e.target.value,I=list.items;e.target.value='';
+  const f={vote:(a,b)=>(I[b].vote||0)-(I[a].vote||0),title:(a,b)=>name(I[a]).localeCompare(name(I[b])),date:(a,b)=>(I[a].date||'9').localeCompare(I[b].date||'9')}[v];
+  commit(l=>{if(f)l.bench.sort(f);else for(let i=l.bench.length;i-->1;){const j=Math.random()*(i+1)|0;[l.bench[i],l.bench[j]]=[l.bench[j],l.bench[i]]}})});
+addEventListener('storage',e=>{if(e.key===KEY()){const l=load(KEY(),null);if(valid(l)){list=l;undoS=[];redoS=[];prune();render()}}});
+render();
+}
+</script>
+</body>
+</html>
