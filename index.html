@@ -435,7 +435,7 @@ function render(){
   $('b-undo').disabled=!undoS.length;$('b-redo').disabled=!redoS.length;
   for(const k of cards.keys())if(!list.items[k])cards.delete(k);
   if(hover&&!list.items[hover])hover=null;
-  bar();
+  bar();warm();
   if(hadFocus)(sel.size?cards.get([...sel].at(-1)):null)?.focus({preventScroll:true});
 }
 function renderGrid(){
@@ -934,13 +934,30 @@ $('mi-file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)
 $('mi-rep').addEventListener('click',()=>importMd(true));$('mi-mrg').addEventListener('click',()=>importMd(false));
 
 /* ---------- screenshot: drawn from the data at a fixed width, not from the page ---------- */
-const pics=new Map();
-const getPic=u=>new Promise((ok,no)=>{const i=new Image();if(!u.startsWith('data:')){i.crossOrigin='anonymous';i.referrerPolicy='no-referrer'}const t=setTimeout(()=>{i.src='';no()},20000);i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);no()};i.src=u});
-async function pic(u){
-  if(pics.has(u))return pics.get(u);
-  const prox=S.proxy.trim()&&!u.startsWith('data:')?S.proxy.trim().replace('{url}',()=>u.replace(/^https?:\/\//,'')).replace('{enc}',()=>encodeURIComponent(u)):null;
-  for(const x of[/^https:\/\/[^/]*vndb\.org\//.test(u)?null:u,prox]){if(!x)continue;try{const i=await getPic(x);pics.set(u,i);return i}catch{}}
-  return null;
+const pics=new Map(),flying=new Map();
+const getPic=(u,low)=>new Promise((ok,no)=>{const i=new Image();i.decoding='async';if(low)i.fetchPriority='low';if(!u.startsWith('data:')){i.crossOrigin='anonymous';i.referrerPolicy='no-referrer'}const t=setTimeout(()=>{i.src='';no()},20000);i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);no()};i.src=u});
+function pic(u,low){
+  if(pics.has(u))return Promise.resolve(pics.get(u));
+  if(!flying.has(u))flying.set(u,(async()=>{
+    const prox=S.proxy.trim()&&!u.startsWith('data:')?S.proxy.trim().replace('{url}',()=>u.replace(/^https?:\/\//,'')).replace('{enc}',()=>encodeURIComponent(u)):null;
+    for(const x of[/^https:\/\/[^/]*vndb\.org\//.test(u)?null:u,prox]){if(!x)continue;try{const i=await getPic(x,low);pics.set(u,i);return i}catch{}}
+    return null;
+  })().finally(()=>flying.delete(u)));
+  return flying.get(u);
+}
+/* squares use the larger file when there is one */
+const picOf=async(it,low)=>(GRID()&&fullOf(it)!==it.img&&await pic(fullOf(it),low))||await pic(it.img,low);
+/* fetch screenshot copies of placed cards ahead of time: two at a time, only when idle, never during a drag */
+const WARM=2,tried=new Set();let warmT,warming=0;
+const idle=()=>new Promise(r=>self.requestIdleCallback?requestIdleCallback(r,{timeout:4000}):setTimeout(r,120));
+const warmKey=it=>GRID()?fullOf(it):it.img;
+const nextCold=()=>{for(const t of list.tiers)for(const id of t.ids){const it=list.items[id];if(it.img&&!pics.has(warmKey(it))&&!tried.has(warmKey(it)))return it}};
+function warm(){clearTimeout(warmT);if(navigator.connection?.saveData)return;warmT=setTimeout(()=>{while(warming<WARM){warming++;warmLoop().finally(()=>warming--)}},1200)}
+async function warmLoop(){
+  for(;;){
+    await idle();if(P?.on||document.hidden){await sleep(400);continue}
+    const it=nextCold();if(!it)return;tried.add(warmKey(it));await picOf(it,true);
+  }
 }
 function wrap(c,text,w,max){const out=[];let l='';for(const tok of text.match(/[\u3000-\u9fff\uff00-\uffef]|[^\s\u3000-\u9fff\uff00-\uffef]+|\s+/g)||[]){
   if(c.measureText(l+tok).width<=w){l+=tok;continue}if(l.trim())out.push(l.trim());l='';for(const ch of tok.trim()){if(c.measureText(l+ch).width>w){out.push(l);l=''}l+=ch}}
@@ -1008,7 +1025,7 @@ async function shoot(){
   const M=$('s-msg');M.className='';M.textContent='Loading covers…';
   const tiers=list.tiers.filter(t=>S.sempty||t.ids.length),ids=tiers.flatMap(t=>t.ids).filter(i=>list.items[i].img),g=GRID();
   let done=0,missing=0;const got=new Map(),work=[...ids];
-  await Promise.all(Array.from({length:8},async()=>{while(work.length&&tok===shotTok){const i=work.shift(),it=list.items[i],p=(g&&fullOf(it)!==it.img&&await pic(fullOf(it)))||await pic(it.img);if(p)got.set(i,p);else missing++;done++;if(tok===shotTok)M.textContent=`Loading covers… ${done} of ${ids.length}`}}));
+  await Promise.all(Array.from({length:8},async()=>{while(work.length&&tok===shotTok){const i=work.shift(),p=await picOf(list.items[i]);if(p)got.set(i,p);else missing++;done++;if(tok===shotTok)M.textContent=`Loading covers… ${done} of ${ids.length}`}}));
   if(tok!==shotTok)return;
   const c=MEME()?drawMeme(got):g?drawGrid(got):drawTiers(tiers,got);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(tok!==shotTok)return;
@@ -1090,7 +1107,7 @@ for(const[i,all]of[['sc-un',false],['sc-all',true]])$(i).addEventListener('click
 /* ---------- settings and the rest ---------- */
 for(const k of['size','shape','side','blur','reveal','count','orig','next','proxy']){
   const e=$('o-'+k),b=e.type==='checkbox';b?e.checked=S[k]:e.value=S[k];
-  e.addEventListener('input',()=>{S[k]=b?e.checked:k==='size'?+e.value:e.value;$('v-size').textContent=S.size+' px';if(k==='proxy')pics.clear();saveS();render()});
+  e.addEventListener('input',()=>{S[k]=b?e.checked:k==='size'?+e.value:e.value;$('v-size').textContent=S.size+' px';if(k==='proxy'){pics.clear();tried.clear()}saveS();render()});
 }
 $('v-size').textContent=S.size+' px';
 $('o-clear').addEventListener('click',()=>{commit(l=>{l.bench=[];l.tiers.forEach(t=>t.ids=[])});$('d-set').close();toast('Cleared all entries.',true)});

@@ -37,7 +37,7 @@ It is a single HTML file with no build step and no server. Download `index.html`
 
 Lists and settings are saved in your browser only. The page contacts VNDB and AniList for data and covers.
 
-VNDB doesn't let web pages copy its cover images, so screenshots fetch them through a public image proxy (`i0.wp.com`). You can change the proxy in Settings.
+VNDB doesn't let web pages copy its cover images, so screenshots use copies fetched through a public image proxy (`i0.wp.com`). Copies of placed covers load in the background while the page is idle, unless your browser's data saver is on. You can change the proxy in Settings.
 
 ## Credits
 
