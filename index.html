@@ -119,6 +119,11 @@ dialog.wide{width:min(1000px,calc(100vw - 20px))}
 .hit i{width:46px;height:64px;overflow:hidden;background:#2a2a2a;flex:none}.hit img{width:100%;height:100%;object-fit:cover}
 .hit span{flex:1}.hit small{display:block;color:var(--dim)}
 textarea{height:260px;resize:vertical;font:14px/1.5 ui-monospace,Consolas,monospace}
+#socials{display:flex;flex-wrap:wrap;gap:8px}#socials button{width:48px;min-height:48px;padding:0}#socials [data-on]{border-color:#f4f4f4}
+a.main{background:#f4f4f4;color:#0d0d0d}a.main:hover{background:#d6d6d6}
+svg.b{width:22px;height:22px;fill:currentColor;flex:none}
+#s-next{border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:grid;gap:10px}#s-next p{color:var(--ink)}#s-next p.small{color:var(--dim)}#s-note{margin-bottom:-6px}
+#view{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:14px}#view p{margin:0;flex:1 1 280px}#view small{display:block;color:var(--dim);font-size:14px}
 #shot{max-width:100%;max-height:56vh;display:block;margin:auto;border:1px solid var(--line)}
 .sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{width:36px;min-height:36px;padding:0;border:2px solid transparent}.sw button[aria-pressed=true]{border-color:#fff;box-shadow:inset 0 0 0 2px #111}
 .sw input{width:52px;height:36px;padding:0;border:1px solid var(--line);background:none}
@@ -140,6 +145,8 @@ header{padding:8px;gap:8px}
 .drop>.empty{grid-column:1/-1;width:100%}
 .side{padding:0;align-items:stretch}.side>button{width:36px;min-height:44px}.side div{display:none}#t-mv{display:flex}
 .under{margin:8px 8px 18px}
+#view{border-width:1px 0;border-radius:0;padding:10px 8px;margin-bottom:8px}#view button{flex:1 1 40%;min-height:44px;white-space:normal;line-height:1.2;padding:6px 10px}
+#socials{justify-content:space-between}#socials button{flex:1 1 44px;max-width:72px}
 .bh{padding:0 8px;gap:8px}.bh h2{font-size:16px;margin:0;flex:1 0 100%}.bh .q{order:3;flex:1 0 100%;max-width:none}.bh select,.bh button{flex:1 1 0;min-height:44px;padding:0 8px}
 #bar{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}#bar .nm{flex:1 1 60px}#bar .in>button,#bar .btn{min-height:44px;padding:0 10px;font-size:14px}#bar .in>.ico{width:44px}
 #bar .ts{order:3;flex:1 0 100%}#bar .ts button{flex:1 0 44px;min-height:48px;max-width:none;padding:0 6px}
@@ -167,6 +174,12 @@ textarea{font-size:16px;height:34dvh}body.m #bar .ts button{flex:0 0 auto;paddin
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4L3 9l5 5M3 9h11a6 6 0 010 12h-3"/></symbol>
 <symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 4l5 5-5 5M21 9H10a6 6 0 000 12h3"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><path d="M8 9a4 4 0 118 0c0 3-4 3-4 6M12 19v.5"/></symbol>
+<symbol id="b-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+<symbol id="b-bluesky" viewBox="0 0 24 24"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></symbol>
+<symbol id="b-threads" viewBox="0 0 24 24"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></symbol>
+<symbol id="b-mastodon" viewBox="0 0 24 24"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054c1.517.363 3.072.546 4.632.546.376 0 .75 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545zm-3.748 9.195h-2.561V8.29c0-1.309-.55-1.976-1.67-1.976-1.23 0-1.846.79-1.846 2.35v3.403h-2.546V8.663c0-1.56-.617-2.35-1.848-2.35-1.112 0-1.668.668-1.67 1.977v6.218H4.822V8.102c0-1.31.337-2.35 1.011-3.12.696-.77 1.608-1.164 2.74-1.164 1.311 0 2.302.5 2.962 1.498l.638 1.06.638-1.06c.66-.999 1.65-1.498 2.96-1.498 1.13 0 2.043.395 2.74 1.164.675.77 1.012 1.81 1.012 3.12z"/></symbol>
+<symbol id="b-reddit" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></symbol>
+<symbol id="b-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -177,13 +190,14 @@ textarea{font-size:16px;height:34dvh}body.m #bar .ts button{flex:0 0 auto;paddin
     <button class="btnl" id="b-import">Import list</button>
     <button class="btnl" id="b-add"><svg class="i"><use href="#i-plus"/></svg>Add</button>
     <button class="btnl" id="b-md">Markdown</button>
-    <button class="btnl main" id="b-img">Screenshot</button>
+    <button class="btnl main" id="b-img">Share</button>
     <button class="ico" id="b-undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
     <button class="ico" id="b-redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg class="i"><use href="#i-redo"/></svg></button>
     <button class="ico" id="b-set" aria-label="Settings" title="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
     <button class="ico" id="b-help" aria-label="Controls" title="Controls (?)"><svg class="i"><use href="#i-help"/></svg></button>
   </div>
 </header>
+<section id="view" aria-label="Shared list" hidden><p>You’re looking at a shared list.<small id="v-msg" role="status"></small></p><button class="main" id="v-keep"></button><button id="v-back">Back to my lists</button></section>
 <main id="main">
   <div id="left">
     <section class="tier-list" aria-label="Tier list" id="tiers"></section>
@@ -249,9 +263,12 @@ textarea{font-size:16px;height:34dvh}body.m #bar .ts button{flex:0 0 auto;paddin
   </div>
 </div></dialog>
 
-<dialog id="d-img" class="wide"><div class="dh"><h2>Screenshot</h2></div><div class="db">
+<dialog id="d-img" class="wide"><div class="dh"><h2>Share</h2></div><div class="db">
   <img id="shot" alt="Tier list screenshot preview" hidden><p id="s-msg" role="status"></p>
-  <div class="act"><button class="main" id="s-save">Download PNG</button><button id="s-copy">Copy image</button><button id="s-md">Copy Markdown</button><button id="s-share">Share</button></div>
+  <p id="s-note"></p>
+  <div id="socials" aria-describedby="s-note" role="group" aria-label="Start a post on"></div>
+  <div id="s-next" role="status" hidden></div>
+  <div class="act"><button class="main" id="s-save">Download PNG</button><button id="s-copy">Copy image</button><button id="s-md">Copy Markdown</button><button id="s-link">Copy link</button><button id="s-share">Other apps</button></div>
   <label class="f" id="s-colw"><span>Covers per row: <b id="s-colv"></b></span><input type="range" id="s-cols" min="6" max="24"></label>
   <div class="act" style="gap:4px 20px"><label class="ck"><input type="checkbox" id="s-title">Title</label><label class="ck" id="s-countw"><input type="checkbox" id="s-count">Counters</label><label class="ck" id="s-emptyw"><input type="checkbox" id="s-empty">Empty tiers</label></div>
   <p>The image has a fixed layout, so it looks the same from a phone or a desktop.</p>
@@ -339,14 +356,16 @@ let list=open_();
 const S=Object.assign({size:80,shape:'1.4',side:'',blur:'2',reveal:false,count:true,orig:false,next:true,proxy:'https://i0.wp.com/{url}',vndb:'',anilist:'',atype:'ANIME',vlabels:null,place:false,cols:12,stitle:true,scount:true,sempty:true,compact:false,gtable:false,mfrom:false,gtitle:false,mtitle:true,bysrc:false,mcredit:false,spoil:false,mvote:false,mbench:false},load('vntl.settings',{}));
 const saveS=()=>store('vntl.settings',S);
 
+/* a list opened from a link: shown, never saved unless the visitor asks */
+let view=null;const keep=()=>{if(!view)store(KEY(),list)};
 const snap=()=>({...list,tiers:list.tiers.map(t=>({...t,ids:[...t.ids]})),bench:[...list.bench],items:{...list.items}});
 let undoS=[],redoS=[];
-function commit(fn){undoS.push(snap());if(undoS.length>80)undoS.shift();redoS=[];fn(list);prune();store(KEY(),list);render()}
+function commit(fn){undoS.push(snap());if(undoS.length>80)undoS.shift();redoS=[];fn(list);prune();keep();render()}
 function prune(){const live=new Set([...list.bench,...list.tiers.flatMap(t=>t.ids)]);for(const k of Object.keys(list.items))if(!live.has(k))delete list.items[k];for(const s of sel)if(!live.has(s))sel.delete(s)}
-function travel(from,to){if(!from.length)return;to.push(snap());list=from.pop();prune();store(KEY(),list);render()}
+function travel(from,to){if(!from.length)return;to.push(snap());list=from.pop();prune();keep();render()}
 const parked={};
 function setMode(m){
-  if(m===mode)return;parked[mode]={list,undoS,redoS};mode=m;store('vntl.mode',m);
+  if(m===mode)return;if(view){leaveView();if(m===mode){render();return}}parked[mode]={list,undoS,redoS};mode=m;store('vntl.mode',m);
   const d=parked[m];({list,undoS,redoS}=d||{list:open_(),undoS:[],redoS:[]});
   sel.clear();anchor=hover=null;cards.clear();$('q').value=query='';$('toast').hidden=true;render();
 }
@@ -409,7 +428,7 @@ const benchView=()=>{const q=query.trim().toLowerCase();return q?list.bench.filt
 function render(){
   const hadFocus=document.activeElement?.closest?.('.card');
   const R=document.documentElement;R.style.setProperty('--size',S.size+'px');R.style.setProperty('--ratio',S.shape);
-  const G=GRID();const M=MEME();document.body.classList.toggle('m',M);$('gopts').hidden=M;$('mopts').hidden=$('munder').hidden=!M;$('main').className=M?'mememode':G?'gridmode':S.side?'sideways':'';tabs($('modes'),mode);$('tiers').hidden=$('under').hidden=$('b-score').hidden=G;$('gridw').hidden=!G;$('bname').textContent=M?'Library':G?'Not placed':'Unranked';$('benchw').setAttribute('aria-label',$('bname').textContent);document.body.classList.toggle('reveal',S.reveal);document.body.classList.toggle('g',GRID());
+  const G=GRID();const M=MEME();document.body.classList.toggle('m',M);$('gopts').hidden=M;$('mopts').hidden=$('munder').hidden=!M;$('main').className=M?'mememode':G?'gridmode':S.side?'sideways':'';tabs($('modes'),mode);$('tiers').hidden=$('under').hidden=$('b-score').hidden=G;$('gridw').hidden=!G;drawView();$('bname').textContent=M?'Library':G?'Not placed':'Unranked';$('benchw').setAttribute('aria-label',$('bname').textContent);document.body.classList.toggle('reveal',S.reveal);document.body.classList.toggle('g',GRID());
   if(document.activeElement!==$('title'))$('title').value=list.title;
   document.title=(list.title||'Tier list');
   if(G)renderGrid();
@@ -798,15 +817,15 @@ const UN='Unranked';
 const siteUrl=()=>/^https?:$/.test(location.protocol)?(location.origin+location.pathname).replace(/index\.html$/,'').replace(/\(/g,'%28').replace(/\)/g,'%29'):'https://github.com/shunjitsukyousou/vn-tierlist';
 const CREDIT=/^\s*\*Made with \[[^\]]*\]\([^)]*\)\*\s*$/gm;
 const toMd=()=>listMd()+(S.mcredit?`\n*Made with [VN Tier List](${siteUrl()})*\n`:'');
+const ent=i=>{const it=list.items[i];const u=it.url?.replace(/\(/g,'%28').replace(/\)/g,'%29').replace(/ /g,'%20');return(u?`[${esc(name(it))}](${u})`:esc(name(it)))+(S.mfrom&&it.from?` (${esc(S.compact&&!GRID()?it.from.replace(/, /g,' '):it.from)})`:'')+(S.mvote&&it.vote?` — ${it.vote/10}`:'')};
 function listMd(){
   const L=[];if(list.title)L.push('# '+esc(list.title),'');
-  const ent=i=>{const it=list.items[i];const u=it.url?.replace(/\(/g,'%28').replace(/\)/g,'%29').replace(/ /g,'%20');return(u?`[${esc(name(it))}](${u})`:esc(name(it)))+(S.mfrom&&it.from?` (${esc(S.compact&&!GRID()?it.from.replace(/, /g,' '):it.from)})`:'')+(S.mvote&&it.vote?` — ${it.vote/10}`:'')};
-  if(GRID())return gridMd(L,ent);
+  if(GRID())return gridMd(L);
   const sec=(n,ids)=>S.compact?L.push(`**${esc(n)}**: ${ids.map(ent).join(', ')}`,''):L.push(`## ${esc(n)}`,'',...ids.map(i=>'- '+ent(i)),'');
   for(const t of list.tiers)sec(t.name||'–',t.ids);if(S.mbench&&list.bench.length)sec(UN,list.bench);
   return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
 }
-function gridMd(L,ent){
+function gridMd(L){
   if(MEME()){
     const pick=t=>t.ids[0]?ent(t.ids[0]):'–',cell=x=>x.replace(/\|/g,'\\|');
     if(S.gtable)L.push('| Category | Pick |','| --- | --- |',...list.tiers.map(t=>`| ${cell(esc(t.name||'–'))} | ${cell(pick(t))} |`));else L.push(...list.tiers.map(t=>`- **${esc(t.name||'–')}:** ${pick(t)}`));
@@ -873,10 +892,8 @@ function parseMd(src){
   return{title,secs};
 }
 const known=id=>list.items[id]||(MEME()?Object.values(list.items).find(x=>bid(x.id)===id):undefined);
-async function importMd(replace){
-  const src=$('mi-text').value.replace(CREDIT,''),B=MEME()?parseMeme(src):null,G=B?{title:B.title,pos:B.boxes.map(b=>b[1]),pool:B.pool}:GRID()?parseGrid(src):null,{title,secs}=G?{title:G.title,secs:[]}:parseMd(src),all=G?[...G.pos.filter(Boolean),...G.pool]:secs.flatMap(s=>s.items),M=$('mi-msg');M.className='';
-  if(!all.length){M.className='err';M.textContent='No links or bullet items found in that text.';return}
-  $('mi-rep').disabled=$('mi-mrg').disabled=true;M.textContent=`Looking up ${plural(all.length,'entry')}…`;
+/* covers and titles for entries known only by their link */
+async function lookup(all){
   const meta=new Map();let warn='';
   const need=k=>[...new Map(all.filter(i=>i.k===k&&!known(i.id)?.img).map(i=>[i.id,i])).values()];
   try{
@@ -885,6 +902,13 @@ async function importMd(replace){
     for(const c of await achByIds(need('ach').map(i=>i.n)))meta.set(c.id,c);
     for(const k of['al','mal'])for(const type of['ANIME','MANGA']){const n=need(k).filter(i=>i.type===type);const r=n.length?await aniByIds(n.map(i=>i.n),type,k==='mal'):new Map();for(const i of n){const m=r.get(i.n);if(m)meta.set(i.id,k==='al'?ani(m,type):malItem(i.n,type,null,m))}}
   }catch(e){warn=' Some covers are missing: '+msgOf(e)}
+  return{meta,warn};
+}
+async function importMd(replace){
+  const src=$('mi-text').value.replace(CREDIT,''),B=MEME()?parseMeme(src):null,G=B?{title:B.title,pos:B.boxes.map(b=>b[1]),pool:B.pool}:GRID()?parseGrid(src):null,{title,secs}=G?{title:G.title,secs:[]}:parseMd(src),all=G?[...G.pos.filter(Boolean),...G.pool]:secs.flatMap(s=>s.items),M=$('mi-msg');M.className='';
+  if(!all.length){M.className='err';M.textContent='No links or bullet items found in that text.';return}
+  $('mi-rep').disabled=$('mi-mrg').disabled=true;M.textContent=`Looking up ${plural(all.length,'entry')}…`;
+  const{meta,warn}=await lookup(all);
   $('mi-rep').disabled=$('mi-mrg').disabled=false;M.textContent='';
   const seen=new Set();
   if(B)commit(l=>{
@@ -921,10 +945,11 @@ function mdLabels(){const g=GRID();$('mo-compactl').textContent=g?'As a table':'
 function drawMd(){mdLabels();const t=toMd();$('mo-text').value=t;$('mo-len').textContent=`${t.length.toLocaleString('en')} characters`+(t.length>2000?'. Over the 2,000 limit of a normal Discord message.':'.')}
 $('b-md').addEventListener('click',()=>{mdTab('out');drawMd();openD('d-md')});onTab($('mds'),mdTab);
 for(const[i,k]of[['mo-compact','compact'],['mo-vote','mvote'],['mo-bench','mbench'],['mo-from','mfrom'],['mo-credit','mcredit']]){$(i).checked=S[k];$(i).addEventListener('change',e=>{S[k==='compact'&&GRID()?'gtable':k]=e.target.checked;saveS();drawMd()})}
+async function copyText(t,host){
+  try{await navigator.clipboard.writeText(t);return true}catch{const a=h('textarea',{value:t,readOnly:true,style:'position:fixed;top:0;height:40px;opacity:0'});host.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}
+}
 async function copyMd(host){
-  const t=toMd();let ok=true;
-  try{await navigator.clipboard.writeText(t)}catch{const a=h('textarea',{value:t,readOnly:true,style:'position:fixed;top:0;height:40px;opacity:0'});host.append(a);a.select();ok=document.execCommand('copy');a.remove()}
-  toast(ok?'Copied Markdown.':"This browser won't copy text here. Use Download .md under Markdown instead.");
+  toast(await copyText(toMd(),host)?'Copied Markdown.':"This browser won't copy text here. Use Download .md under Markdown instead.");
 }
 $('mo-copy').addEventListener('click',()=>copyMd($('d-md')));$('s-md').addEventListener('click',()=>copyMd($('d-img')));
 const slug=()=>(list.title||(MEME()?'vn meme':GRID()?'3x3':'tier list')).replace(/×/g,'x').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').toLowerCase()||'tier-list';
@@ -1019,9 +1044,9 @@ function drawTiers(tiers,got){
   });
   return c;
 }
-let shotTok=0,shotBlob=null;
+let shotTok=0,shotBlob=null,postBlob=null,link=null;
 async function shoot(){
-  const tok=++shotTok;shotBlob=null;for(const b of['s-save','s-copy','s-share'])$(b).disabled=true;
+  const tok=++shotTok;shotBlob=null;const btns=[...$('socials').children,...['s-save','s-copy','s-link','s-share'].map($)];for(const b of btns)b.disabled=true;$('s-next').hidden=true;pressed(null);
   const M=$('s-msg');M.className='';M.textContent='Loading covers…';
   const tiers=list.tiers.filter(t=>S.sempty||t.ids.length),ids=tiers.flatMap(t=>t.ids).filter(i=>list.items[i].img),g=GRID();
   let done=0,missing=0;const got=new Map(),work=[...ids];
@@ -1030,17 +1055,188 @@ async function shoot(){
   const c=MEME()?drawMeme(got):g?drawGrid(got):drawTiers(tiers,got);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(tok!==shotTok)return;
   if(!blob){M.className='err';M.textContent='This browser ran out of memory for the image. Try more covers per row.';return}
-  shotBlob=blob;if($('shot').src)URL.revokeObjectURL($('shot').src);$('shot').src=URL.createObjectURL(blob);$('shot').hidden=false;
+  const small=await under(blob,c),l=await listLink();if(tok!==shotTok)return;
+  shotBlob=blob;postBlob=small;link=l;if($('shot').src)URL.revokeObjectURL($('shot').src);$('shot').src=URL.createObjectURL(blob);$('shot').hidden=false;
   M.className=missing?'err':'';M.textContent=missing?`${plural(missing,'cover')} couldn't be loaded, so ${missing===1?'it shows its title':'they show their titles'}. The image proxy can be changed in Settings.`:'';
-  $('s-save').disabled=$('s-copy').disabled=$('s-share').disabled=false;
+  for(const b of btns)b.disabled=false;$('s-link').disabled=!link;
 }
-const shotFile=()=>new File([shotBlob],slug()+'.png',{type:'image/png'});
-$('b-img').addEventListener('click',()=>{const g=GRID();$('s-colw').hidden=$('s-countw').hidden=$('s-emptyw').hidden=g;$('s-title').checked=MEME()?S.mtitle:g?S.gtitle:S.stitle;$('shot').alt=g?'Grid screenshot preview':'Tier list screenshot preview';$('shot').hidden=true;openD('d-img');shoot()});
+$('b-img').addEventListener('click',()=>{const g=GRID();$('s-colw').hidden=$('s-countw').hidden=$('s-emptyw').hidden=g;$('s-title').checked=MEME()?S.mtitle:g?S.gtitle:S.stitle;$('shot').alt=g?'Grid screenshot preview':'Tier list screenshot preview';$('shot').hidden=true;postNote();openD('d-img');shoot()});
 $('d-img').addEventListener('close',()=>shotTok++);
 $('s-save').addEventListener('click',()=>save(shotBlob,slug()+'.png'));
-$('s-copy').addEventListener('click',async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':shotBlob})]);toast('Copied image.')}catch{toast("This browser won't copy images here. Use Download instead.")}});
-$('s-share').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}));
-$('s-share').addEventListener('click',()=>navigator.share({files:[shotFile()],title:list.title}).catch(()=>{}));
+const copyImage=async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);return true}catch{return false}};
+$('s-copy').addEventListener('click',async()=>toast(await copyImage(shotBlob)?'Copied image.':"This browser won't copy images here. Use Download instead."));
+$('s-link').addEventListener('click',async()=>toast(await copyText(link,$('d-img'))?'Copied a link that opens this list.':"This browser won't copy text here."));
+
+/* ---------- list links: the whole list sits after the #, so no server stores it ---------- */
+const HOME='https://shunjitsukyousou.github.io/vn-tierlist/';
+/* a local copy or an embedded preview has no address others can open, so its links use the public page */
+const pageUrl=()=>/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[::1\])/.test(location.hostname)&&self===top?siteUrl():HOME;
+/* X takes links up to 4,096 characters */
+const LINKMAX=4000,BIG=400000;
+/* one letter per source. Links already posted depend on these and on the order of BOXES: only add to the end */
+const SRC=[['v',/^v(\d+)$/,n=>'https://vndb.org/v'+n],['c',/^c(\d+)$/,n=>'https://vndb.org/c'+n],['a',/^al-anime-(\d+)$/,n=>'https://anilist.co/anime/'+n],['b',/^al-manga-(\d+)$/,n=>'https://anilist.co/manga/'+n],['h',/^al-ch-(\d+)$/,n=>'https://anilist.co/character/'+n],['m',/^mal-anime-(\d+)$/,n=>'https://myanimelist.net/anime/'+n],['n',/^mal-manga-(\d+)$/,n=>'https://myanimelist.net/manga/'+n]];
+const TOKEN=/^([vcabhmnx])(\d{1,9})(?:\*(\d{1,3}))?(?:!(\d{1,3})\.(\d{1,3})\.(\d{1,3}))?$/;
+/* what the Markdown export leaves out (scores, unplaced cards) stays out of the link too, and so do uploaded pictures */
+function packList(){
+  const l=list,own=[],tok=i=>{const it=l.items[i],b=bid(i);let t;
+    for(const[k,re]of SRC){const m=b.match(re);if(m){t=k+m[1];break}}
+    if(!t){t='x'+own.length;own.push(it.url?[it.title,it.url]:[it.title])}
+    if(S.mvote&&it.vote)t+='*'+Math.round(it.vote);
+    if(it.crop)t+='!'+[it.crop.z,it.crop.x,it.crop.y].map(v=>Math.round(v*100)).join('.');
+    return t},row=ids=>ids.map(tok).join(' ');
+  const o={v:1,m:mode,t:l.title};
+  if(MEME()){o.c=l.cols;o.l=+l.lines;o.f=+l.fill;o.n=+l.names;o.r=l.tiers.map(t=>[BOXES.includes(t.name)?BOXES.indexOf(t.name):t.name,row(t.ids)])}
+  else if(GRID()){o.s=l.size;o.h=l.shape;o.b=l.bg==='#000000'?1:0;o.n=+l.names;o.r=l.tiers.map(t=>row(t.ids)||'-').join(' ')}
+  else o.r=l.tiers.map(t=>[t.name,t.color.slice(1),row(t.ids)]);
+  if(S.mbench&&l.bench.length)o.u=row(l.bench);if(own.length)o.x=own;return o;
+}
+const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function listLink(){
+  let raw=new TextEncoder().encode(JSON.stringify(packList())),kind='0';
+  try{raw=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());kind='1'}catch{}
+  const u=`${pageUrl()}#list=${kind}${b64(raw)}`;return u.length>LINKMAX?null:u;
+}
+/* anyone can write a link, so read it as untrusted: capped size, known shapes only, web addresses only, and no pictures from the link itself */
+async function readLink(code){
+  let bytes=Uint8Array.from(atob(code.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  if(code[0]==='1'){const r=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>BIG){r.cancel();throw new Error('too big')}parts.push(value)}bytes=new Uint8Array(await new Blob(parts).arrayBuffer())}
+  else if(code[0]!=='0')throw new Error('unknown kind');
+  const o=JSON.parse(new TextDecoder().decode(bytes)),text=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u001f]+/g,' ').slice(0,n):'';
+  if(o?.v!==1||!Object.hasOwn(MODES,o.m))throw new Error('unknown list');
+  const own=Array.isArray(o.x)?o.x:[],all=[],items={},clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const read=(t,copy)=>{
+    const m=t.match(TOKEN);if(!m||all.length>=2000)return null;let it;
+    if(m[1]==='x'){const e=own[+m[2]];if(!Array.isArray(e))return null;const title=text(e[0],200),u=text(e[1],2000);if(!title)return null;let ok=false;try{ok=/^https?:$/.test(new URL(u).protocol)}catch{}it=custom(title,ok?u:'')}
+    else it=fromUrl(SRC.find(x=>x[0]===m[1])[2](+m[2]),m[1]+ +m[2]);
+    if(m[3])it.vote=clamp(+m[3],1,100);
+    if(m[4])it.crop={z:clamp(m[4]/100,1,4),x:clamp(m[5]/100,0,1),y:clamp(m[6]/100,0,1)};
+    let id=it.id;if(copy)id=inst({items},it);else if(items[id])return null;else items[id]=it;all.push(it);return id};
+  const row=(v,n=2000)=>text(v,BIG).split(' ').slice(0,n).map(t=>read(t)).filter(Boolean),one=v=>{const id=read(text(v,60),true);return id?[id]:[]};
+  const pick=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d,rows=Array.isArray(o.r)?o.r.slice(0,100).filter(Array.isArray):[];let l;
+  if(o.m==='grid'){const n=pick(o.s,2,5,3),T=text(o.r,BIG).split(' ');l={...blankGrid(),size:n,shape:o.h==='1.4'?'1.4':'1',bg:o.b?'#000000':'#ffffff',names:!!o.n,tiers:cellsOf(n)};l.tiers.forEach((t,i)=>{const id=T[i]&&read(T[i]);if(id)t.ids=[id]})}
+  else if(o.m==='meme')l={...blankMeme(),cols:pick(o.c,3,8,6),lines:!!o.l,fill:!!o.f,names:!!o.n,tiers:rows.map(([n,x])=>({...boxOf(Number.isInteger(n)?BOXES[n]??'–':text(n,80)),ids:one(x)}))};
+  else l={...blank(),tiers:rows.map(([n,c,x],i)=>({id:uid(),name:text(n,80),color:/^[0-9a-f]{6}$/i.test(c)?'#'+c:COLORS[i%COLORS.length],key:'',ids:row(x)}))};
+  if(!l.tiers.length)throw new Error('no rows');
+  l.title=text(o.t,120);l.bench=row(o.u);l.items=items;return{mode:o.m,list:l,all};
+}
+let viewTok=0;
+function openShared(){
+  const code=location.hash.match(/^#list=([\w-]+)$/)?.[1];if(!code)return false;const tok=++viewTok;
+  readLink(code).then(v=>{if(tok!==viewTok)return;
+    document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    if(!view)parked[mode]={list,undoS,redoS};
+    view={all:v.all,msg:''};mode=v.mode;swap(v);fillView();
+  },e=>{if(tok!==viewTok)return;console.error(e);dropHash();render();toast("That list link is incomplete or damaged, so it can't be opened.")});
+  return true;
+}
+const dropHash=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
+function swap(d){({list,undoS=[],redoS=[]}=d);sel.clear();anchor=hover=null;cards.clear();$('q').value=query='';$('toast').hidden=true;render()}
+async function fillView(){
+  const v=view;v.msg='Loading titles and covers…';v.retry=false;v.busy=true;drawView();
+  const{meta,warn}=await lookup(v.all);v.busy=false;if(view!==v)return;
+  const fill=l=>{for(const[id,it]of Object.entries(l.items)){const m=meta.get(bid(id));if(!m)continue;const{k,type,n,...base}=it;l.items[id]={...base,...m,id,vote:it.vote||null,...(it.crop?{crop:it.crop}:{})}}};
+  for(const l of[list,...undoS,...redoS])fill(l);
+  v.msg=warn?warn.trim():'';v.retry=!!warn;render();
+}
+const mine=()=>parked[mode]?.list||open_(),used=l=>Object.keys(l.items).length>0;
+const noun=()=>MEME()?'meme':GRID()?'grid':'tier list';
+function drawView(){
+  $('view').hidden=!view;if(!view)return;
+  $('v-msg').replaceChildren(view.msg||`Your own ${noun()} is unchanged.`,...(view.retry?[' ',h('button',{textContent:'Try again',onclick:fillView})]:[]));
+  $('v-keep').disabled=!!view.busy;$('v-keep').textContent=used(mine())?`Replace my ${noun()} with this`:'Save a copy';
+}
+function leaveView(){view=null;viewTok++;dropHash();mode=load('vntl.mode','tier');if(!Object.hasOwn(MODES,mode))mode='tier';swap(parked[mode]||{list:open_()})}
+$('v-back').addEventListener('click',leaveView);
+$('v-keep').addEventListener('click',()=>{
+  const l=snap(),old=mine(),had=used(old);for(const[id,it]of Object.entries(l.items)){const{k,type,n,...base}=it;l.items[id]=base}
+  view=null;viewTok++;dropHash();store('vntl.mode',mode);swap({list:old,undoS:parked[mode]?.undoS,redoS:[]});commit(()=>{list=l});
+  toast(had?`Saved. It replaced your ${noun()}.`:'Saved a copy.',had);
+});
+
+/* ---------- posts ---------- */
+const EMO=/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u;
+const seg=self.Intl?.Segmenter?new Intl.Segmenter():null,chars=t=>seg?Array.from(seg.segment(t),x=>x.segment):[...t];
+const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+/* X counts CJK and emoji twice */
+const xLen=t=>sum(chars(t.normalize('NFC')),g=>EMO.test(g)?2:sum([...g],c=>{const p=c.codePointAt(0);return p<=4351||(p>=8192&&p<=8205)||(p>=8208&&p<=8223)||(p>=8242&&p<=8247)?1:2}));
+const enc=t=>encodeURIComponent(t.replace(/\p{Surrogate}/gu,''));
+/* len counts text the way the site does, url is what a link costs there. md: the site shows Markdown. None of these pages can take a picture from another site */
+const SITES=[
+  {id:'x',name:'X',max:280,len:xLen,url:()=>23,open:p=>'https://x.com/intent/tweet?text='+enc(p.text)},
+  {id:'bluesky',name:'Bluesky',max:300,len:t=>chars(t).length,url:u=>new URL(u).host.length+16,open:p=>'https://bsky.app/intent/compose?text='+enc(p.text)},
+  {id:'threads',name:'Threads',max:500,len:t=>sum([...t],c=>EMO.test(c)?4:1),url:u=>u.length,open:p=>'https://www.threads.com/intent/post?text='+enc(p.text)+(p.card?'&url='+enc(p.card):''),card:300},
+  {id:'mastodon',name:'Mastodon',max:500,len:t=>chars(t).length,url:()=>23,open:p=>'https://share.joinmastodon.org/#text='+enc(p.text)},
+  {id:'reddit',name:'Reddit',max:40000,md:true,head:true,open:p=>'https://www.reddit.com/submit?type=TEXT&selftext=true&title='+enc(list.title||`My ${noun()}`)+(p.paste?'':'&text='+enc(p.text))},
+  {id:'discord',name:'Discord',max:2000,md:true,paste:true,open:()=>'https://discord.com/channels/@me'}];
+/* the list as short lines, for sites that show Markdown as symbols and for texts that must be cut */
+function lines(md){
+  const it=md?ent:i=>{const x=list.items[i];return name(x)+(S.mfrom&&x.from?` (${x.from})`:'')+(S.mvote&&x.vote?` — ${x.vote/10}`:'')},b=n=>md?`**${esc(n)}**: `:`${n}: `;
+  const L=GRID()&&!MEME()?list.tiers.map((t,i)=>[`${i+1}. `,t.ids]):list.tiers.map(t=>[(md&&MEME()?'- ':'')+b(t.name||'–'),t.ids]);
+  if(S.mbench&&list.bench.length)L.push([b(MEME()?'Library':GRID()?'Not placed':UN),list.bench]);
+  return L.filter(x=>x[1].length).map(([pre,ids])=>({pre,items:ids.map(it)}));
+}
+/* as much of the list as fits in room, ending in … when something is left out */
+function fit(title,L,room,len,gap){
+  let out=title;while(out&&len(out)>room)out=[...out].slice(0,-1).join('');
+  for(const[j,b]of L.entries()){let cur=out+(out?j?gap:'\n\n':'')+b.pre;
+    for(const[i,x]of b.items.entries()){const next=cur+(i?', ':'')+x;if(len(next)>room-4)return{text:i?cur+', …':out?out+'\n…':'',cut:true};cur=next}
+    out=cur}
+  return{text:out,cut:false};
+}
+function postFor(s){
+  const len=s.len||(t=>t.length);
+  if(s.md){
+    const full=(s.head&&list.title?toMd().replace(/^# .*\n+/,''):toMd()).trim();
+    /* long texts don't survive a web address, so they are pasted instead */
+    const how=t=>({paste:s.paste||enc(t).length>7000});
+    if(full.length<=s.max)return{text:full,cut:false,...how(full)};
+    const tail=link&&link.length<s.max-250?`\n\n[Full list](${link})`:'',f=fit(s.head||!list.title?'':'# '+esc(list.title),lines(true),s.max-tail.length,len,MEME()||GRID()?'\n':'\n\n');
+    return{text:(f.text+tail).trim(),cut:true,bare:!tail,...how(f.text+tail)};
+  }
+  /* a very long link goes on as the post's link card where the site has one */
+  const card=link&&s.card&&link.length>s.card?link:null,tail=link&&!card?'\n\nFull list: ':'';
+  const f=fit(list.title,lines(false),s.max-(tail?len(tail)+s.url(link):0),len,'\n');
+  return{text:(f.text+(tail?tail+link:'')).trim(),cut:f.cut,card};
+}
+/* 5 MB is the smallest picture limit among these sites */
+async function under(blob,c,max=5e6){
+  for(let k=1;blob&&blob.size>max&&k>.1;){k*=Math.min(.9,Math.sqrt(max/blob.size)*.97);const s=h('canvas',{width:Math.round(c.width*k),height:Math.round(c.height*k)}),x=s.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,s.width,s.height);blob=await new Promise(r=>s.toBlob(r,'image/png'))||blob}
+  return blob;
+}
+const postFile=()=>new File([postBlob],slug()+'.png',{type:'image/png'});
+const sheet=!!navigator.canShare?.({files:[new File([''],'a.png',{type:'image/png'})],text:'a'}),coarse=()=>matchMedia('(pointer:coarse)').matches;
+const pressed=id=>{for(const b of $('socials').children)b.toggleAttribute('data-on',b.dataset.v===id)};
+const pasteKey=()=>coarse()?'paste it':/Mac/.test(navigator.platform)?'press ⌘V':'press Ctrl+V';
+function next(s,p,says,o={}){
+  const open=h('a',{class:'btn',href:s.open(p),target:'_blank',rel:'noopener',textContent:'Open '+s.name}),
+    img=h('button',{textContent:'Copy image',onclick:async()=>toast(await copyImage(postBlob)?`Copied image. Now paste it into ${s.name}.`:"This browser won't copy images here. Use Download PNG and attach the file.")}),
+    txt=h('button',{textContent:'Copy text',onclick:async()=>toast(await copyText(p.text,$('d-img'))?'Copied text.':"This browser won't copy text here.")});
+  if(o.web)open.addEventListener('click',e=>{e.preventDefault();viaWeb(s)});
+  const extra=[p.cut?!p.bare&&link?`The whole list is too long for ${s.name}, so the text ends with a link to it.`:`The whole list is too long for ${s.name}, and so is a link to it, so the post holds only the first part.`:'',p.card?'The list link is attached as a card. Check that it is still there after adding the image.':'',o.note].filter(Boolean).join(' ');
+  $('s-next').replaceChildren(...says.map(t=>h('p',{textContent:t})),...(extra?[h('p',{class:'small',textContent:extra})]:[]),h('div',{class:'act'},...(p.paste?[txt,img,open]:[open,img,txt])));
+  if(o.textFirst)txt.classList.add('main');else if(o.blocked)open.classList.add('main');$('s-next').hidden=false;$('s-next').scrollIntoView({block:'nearest'});
+}
+/* copy first and open after: a new tab takes the focus, and browsers only let the focused page copy */
+async function viaWeb(s){
+  const p=postFor(s),ok=await copyImage(postBlob),w=open(s.open(p),'_blank');if(w)w.opener=null;
+  const tab=w?`${s.name} is open in a new tab.`:`Your browser blocked the new tab, so press Open ${s.name}.`;
+  const got=ok?`The screenshot is copied: ${pasteKey()} in ${s.id==='discord'?'the chat you want':'the post'} to attach it.`:`This browser won't copy the screenshot, so press Download PNG and attach the file to the ${s.id==='discord'?'message':'post'}.`;
+  if(p.paste)next(s,p,[`${tab} ${got}`,`Then come back, press Copy text, and paste that into the same ${s.id==='discord'?'message':'post'} before you send it.`],{textFirst:!!w,blocked:!w});
+  else next(s,p,[`${tab} The text goes in by itself.`,got],{blocked:!w,note:s.id==='reddit'?'If Reddit leaves the body empty, press Copy text and paste it. If it shows Markdown symbols, switch the post to the Markdown editor.':''});
+}
+/* a phone's share sheet is the one way to hand an app the picture and the text together */
+async function viaSheet(s){
+  const p=postFor(s);
+  await Promise.race([copyText(p.text,$('d-img')),sleep(400)]);
+  let sent=true;try{await navigator.share({files:[postFile()],text:p.text,...(s.head?{title:list.title}:{})})}catch(e){sent=false;if(e.name!=='AbortError'){next(s,p,["This device's share menu didn't open."],{web:true});return}}
+  next(s,p,[sent?`The screenshot and the text went to the app you picked. If ${s.name} left the text out, paste it: it is copied.`:`Pick ${s.name} in the share menu to send it the screenshot and the text together.`],{web:true,note:`No ${s.name} app here? Open ${s.name} uses the website instead.`});
+}
+$('socials').append(...SITES.map(s=>{const b=h('button',{title:s.name,'aria-label':s.name,onclick:()=>{pressed(s.id);sheet&&coarse()&&!postFor(s).card?viaSheet(s):viaWeb(s)}});b.dataset.v=s.id;b.innerHTML=`<svg class="b" aria-hidden="true"><use href="#b-${s.id}"/></svg>`;return b}));
+const copies=!!navigator.clipboard?.write&&!!self.ClipboardItem&&(!ClipboardItem.supports||ClipboardItem.supports('image/png'));
+/* said before any click, so it has to hold for every button on this device */
+const postNote=()=>{$('s-note').textContent=sheet&&coarse()?'Tap one, then pick its app to send the screenshot and text together.'+(copies?' If a website opens instead, the screenshot is copied to your clipboard so you can paste it.':''):copies?'Clicking one of these copies the screenshot to your clipboard, so you can paste it into the post.':"This browser can't copy images, so download the screenshot and attach it to the post yourself."};
+$('s-share').hidden=!sheet;
+$('s-share').addEventListener('click',()=>navigator.share({files:[postFile()],title:list.title,text:postFor({...SITES[3],max:1000,url:u=>u.length}).text}).catch(()=>{}));
 let ct;$('s-cols').value=S.cols;$('s-colv').textContent=S.cols;
 $('s-cols').addEventListener('input',e=>{S.cols=+e.target.value;$('s-colv').textContent=S.cols;clearTimeout(ct);ct=setTimeout(()=>{saveS();shoot()},200)});
 for(const[i,k]of[['s-title','stitle'],['s-count','scount'],['s-empty','sempty']]){$(i).checked=S[k];$(i).addEventListener('change',e=>{S[k==='stitle'&&GRID()?MEME()?'mtitle':'gtitle':k]=e.target.checked;saveS();shoot()})}
@@ -1119,8 +1315,9 @@ $('q').addEventListener('input',e=>{query=e.target.value;render()});
 $('sort').addEventListener('change',e=>{const v=e.target.value,I=list.items;e.target.value='';
   const f={vote:(a,b)=>(I[b].vote||0)-(I[a].vote||0),title:(a,b)=>name(I[a]).localeCompare(name(I[b])),date:(a,b)=>(I[a].date||'9').localeCompare(I[b].date||'9')}[v];
   commit(l=>{if(f)l.bench.sort(f);else for(let i=l.bench.length;i-->1;){const j=Math.random()*(i+1)|0;[l.bench[i],l.bench[j]]=[l.bench[j],l.bench[i]]}})});
-addEventListener('storage',e=>{if(e.key===KEY()){const l=load(KEY(),null);if(valid(l)){list=l;undoS=[];redoS=[];prune();render()}}});
-render();
+addEventListener('storage',e=>{for(const m in MODES)if(MODES[m][0]===e.key){if(m!==mode||view){delete parked[m];continue}const l=load(KEY(),null);if(valid(l)){list=l;undoS=[];redoS=[];prune();render()}}});
+addEventListener('hashchange',openShared);
+if(!openShared())render();
 }
 </script>
 </body>
